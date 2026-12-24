@@ -67,8 +67,13 @@ const resolveSectionHref = (href: string): string =>
       <slot name="brand">
         {/* The mark alone; the site title stays as the link's accessible name. */}
         <a href={homeHref} class="flex shrink-0 items-center text-foreground transition-opacity hover:opacity-70">
-          <Logo class="h-5 w-8 shrink-0" />
+          <Logo class="h-[1.4rem] w-[1.4rem] shrink-0" />
           <span class="sr-only">{config.title}</span>
+          <span
+            aria-hidden="true"
+            class="ms-2.5 hidden text-[0.9375rem] font-semibold tracking-tight text-foreground sm:inline"
+            style="font-family: var(--nb-font-serif)"
+          >{config.title}</span>
         </a>
       </slot>
 

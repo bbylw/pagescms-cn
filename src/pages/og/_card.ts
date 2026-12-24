@@ -15,19 +15,20 @@ import { root } from "astro:config/server";
 
 import { logo } from "@/components/logo";
 
-// The starter's light theme (src/styles/globals.css), in hex for Satori.
-const FOREGROUND = "#171717";
-const MUTED = "#696969";
-const BORDER = "#eaeaea";
-const BACKGROUND = "#ffffff";
+// The site's light theme (src/styles/globals.css), in hex for Satori.
+const FOREGROUND = "#15140f";
+const MUTED = "#6e6656";
+const BORDER = "#ded7c6";
+const BACKGROUND = "#f5f1e7";
+const ACCENT = "#b33a1c";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const LEFT = 80;
 const COLUMN = WIDTH - LEFT - 200;
 
-const TITLE: CardTypography = { fontFamily: "Inter", fontWeight: 500, letterSpacing: "-0.025em", lineHeight: 1.1, color: FOREGROUND };
-const SECTION: CardTypography = { fontFamily: "Inter", fontWeight: 400, lineHeight: 1.2, color: MUTED };
+const TITLE: CardTypography = { fontFamily: "Noto Serif SC", fontWeight: 400, letterSpacing: "-0.01em", lineHeight: 1.16, color: FOREGROUND };
+const SECTION: CardTypography = { fontFamily: "Noto Serif SC", fontWeight: 400, lineHeight: 1.2, color: MUTED };
 
 // Fonts sit beside this file, not in public/, so they never ship. Read from
 // the project so `astro build --root <site>` finds them.
@@ -36,8 +37,7 @@ const renderer = await createCardRenderer({
   width: WIDTH,
   height: HEIGHT,
   fonts: [
-    { name: "Inter", source: font("Inter-Regular.ttf"), weight: 400 },
-    { name: "Inter", source: font("Inter-Medium.ttf"), weight: 500 },
+    { name: "Noto Serif SC", source: font("NotoSerifSC-400.ttf"), weight: 400 },
   ],
   emoji: "strip",
 });
@@ -54,7 +54,20 @@ const Logo = (height: number): CardNode => ({
     width: Math.round((height * logo.width) / logo.height),
     height,
     viewBox: `0 0 ${logo.width} ${logo.height}`,
-    children: logo.paths.map((d) => ({ type: "path", props: { d, fill: FOREGROUND } })),
+    children: [
+      ...logo.strokes.map((stroke) => ({
+        type: "path",
+        props: {
+          d: stroke.d,
+          fill: "none",
+          stroke: FOREGROUND,
+          strokeWidth: stroke.width,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+        },
+      })),
+      { type: "circle", props: { cx: logo.dot.cx, cy: logo.dot.cy, r: logo.dot.r, fill: ACCENT } },
+    ],
   },
 });
 
@@ -62,7 +75,7 @@ async function card({ section, title, sizes }: { section?: string; title: string
   const heading = await renderer.fit(title, { width: COLUMN, sizes, lines: 3, style: TITLE });
   const label = section ? await renderer.fit(section, { width: COLUMN, sizes: [26], lines: 1, style: SECTION }) : undefined;
   return el("div", { width: WIDTH, height: HEIGHT, display: "flex", position: "relative", background: BACKGROUND }, [
-    el("div", { position: "absolute", left: LEFT, top: 72, display: "flex" }, Logo(32)),
+    el("div", { position: "absolute", left: LEFT, top: 72, display: "flex" }, Logo(44)),
     el("div", { position: "absolute", left: LEFT, right: LEFT, top: 148, height: 0, borderTop: `1.5px solid ${BORDER}` }),
     // Hung from the hairline rather than set on the bottom margin: X crops
     // the card to 2:1 and covers its foot with the link's domain.

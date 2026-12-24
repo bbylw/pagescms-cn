@@ -305,8 +305,13 @@ const showToc = headings !== false && (hasToc || headings.length > 0);
         <div class="sticky top-0 z-[1] flex items-center justify-between border-b border-border bg-card px-4 py-3">
           {/* The logo, as in the header; the site title stays as its accessible name. */}
           <a href={homeHref} class="flex items-center text-foreground transition-opacity hover:opacity-70">
-            <Logo class="h-5 w-8 shrink-0" />
+            <Logo class="h-[1.4rem] w-[1.4rem] shrink-0" />
             <span class="sr-only">{config.title}</span>
+            <span
+              aria-hidden="true"
+              class="ms-2.5 text-[0.9375rem] font-semibold tracking-tight text-foreground"
+              style="font-family: var(--nb-font-serif)"
+            >{config.title}</span>
           </a>
           <button data-close-sidebar class="flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors" aria-label="Close sidebar">
             <Icon name="ph:x" class="w-5 h-5" />
