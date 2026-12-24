@@ -192,10 +192,10 @@ importers:
         specifier: 0.21.1
         version: 0.21.1(@resvg/resvg-js@2.6.2)(@types/node@26.6.12)(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(satori@0.67.1)(supports-color@10.2.2)
       '@fontsource-variable/inter':
-        specifier: ^5.3.0
+        specifier: ^5.3.2
         version: 5.3.2
       '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.0
+        specifier: ^5.3.1
         version: 5.3.1
       '@iconify-json/ph':
         specifier: ^1.2.2
@@ -213,10 +213,10 @@ importers:
         specifier: ^0.67.1
         version: 0.67.1
       sharp:
-        specifier: ^0.35.5
+        specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
       tailwind-merge:
-        specifier: ^3.7.0
+        specifier: ^3.7.3
         version: 3.7.3
     devDependencies:
       '@astrojs/check':
