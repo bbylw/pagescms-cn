@@ -1,0 +1,26 @@
+---
+title: 概览
+description: Pages CMS 是一个开源的内容编辑器，内容留在 GitHub 代码库里。
+---
+
+Pages CMS 给网站一套内容编辑器，却不把内容搬走。Markdown、YAML、JSON 与媒体仍留在 GitHub 代码库；编辑器看到表单，保存时把修改写回文件。
+
+- **没有内容数据库。** 每次保存都是一次 Git 提交。
+- **适配任何静态站点生成器。** Hugo、Astro、Next.js、Jekyll、Eleventy：只要读取文件，就能工作。
+- **编辑者不必会 Git。** 用邮箱邀请同事，他们看到的是表单，不是文件。
+- **一个配置文件。** 代码库根目录的 `.pages.yml` 说明哪些内容可以编辑。
+
+## 托管版与自托管
+
+使用 [app.pagescms.org](https://app.pagescms.org) 的托管版：用 GitHub 登录即可开始。免费使用；需要角色、云端媒体和更高 API 额度时，可以按项目订阅 Pro。
+
+也可以[自己运行](/self-hosting/)。MIT 许可，跑在 Node.js 或 Cloudflare Workers 上。
+
+两种方式读取同一份 `.pages.yml`，随时可以切换。
+
+## 接下来
+
+- [快速开始](/quick-start/)：连接代码库，保存第一次修改。
+- [工作原理](/how-it-works/)：保存之后发生了什么。
+- [编辑内容](/guides/editing/)：写给已经拿到项目的编辑者。
+- [配置](/configuration/)：`.pages.yml` 能做的全部事情。

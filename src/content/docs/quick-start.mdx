@@ -1,0 +1,108 @@
+---
+title: 快速开始
+description: 连接一个 GitHub 代码库，描述它的内容，保存第一次修改。
+---
+
+你需要一个 GitHub 代码库的写入权限。使用自托管实例？先[部署自己的实例](/self-hosting/)，然后登录它。
+
+## 1. 打开代码库
+
+1. 用 GitHub 登录 [app.pagescms.org](https://app.pagescms.org)。
+2. 在拥有该代码库的账号或组织上安装 GitHub App。
+3. 按名称搜索代码库并打开。之后再访问时，也可以从最近的项目里选择。
+
+已经用邮箱或 Google 登录？打开 **Account → Sign-in methods**，在 GitHub 旁选择 **Connect**。GitHub 上已验证的邮箱必须与 Pages CMS 的邮箱一致。
+
+要新建站点？在 Projects 里选择 **Browse templates**，挑一个框架，或直接打开 [Astro 博客模板](https://app.pagescms.org/?template=astro-blog)。确认选中的 GitHub 账号，在 **Name** 里输入该账号下唯一的代码库名。除非确实需要公开代码库，否则保持 **Make this repository private** 开启。选择 **Create site**。新代码库自带 `.pages.yml`，可以[直接跳到第一次编辑](#4-保存并编辑)。
+
+在自托管实例上，使用自己域名下的同一路径（`/?template=astro-blog`）。你的 [GitHub App](/self-hosting/) 需要拥有从模板创建代码库的权限。
+
+## 2. 描述你的内容
+
+想先看一个可用的例子，可以参考 [Astro](/configuration/) 或 [Hugo](/configuration/) 的配置方式，也可以直接读[配置总览](/configuration/)。
+
+### 用编码助手完成配置
+
+如果使用的助手支持 skill，在站点代码库里运行：
+
+```bash
+npx skills add hunvreus/pagescms --skill pages-cms
+```
+
+然后让助手为文章和图片配置 Pages CMS。提交之前检查路径与字段。也可以把下面这段提示词直接粘贴进 Claude Code、Cursor 或 Codex：
+
+```text
+读取 /reference/ 的配置参考。然后检查这个代码库，找到内容与媒体所在的位置，
+在根目录写一份 .pages.yml，让编辑者可以在 Pages CMS 里管理它们。
+只使用文档里记录的字段与选项，并保持现有文件不动。
+检查保存时是否会丢失任何键；如果会，先解释 settings.content.merge 的影响再决定是否启用。
+使用 i18n.scheme: fields 的对象已经会保留未配置的键。指出任何与上述做法冲突的现有设置。
+完成后请我审阅并提交 .pages.yml，然后在 Pages CMS 里打开一条现有内容，验证配置。
+```
+
+提交配置后，继续[第 4 步](#4-保存并编辑)。
+
+### 手动配置
+
+打开一个想编辑的文件，比如一篇博客文章：
+
+```markdown title="content/posts/hello-world.md"
+---
+title: Hello world
+date: 2026-03-01
+cover: /uploads/hello.jpg
+---
+
+欢迎来到博客。
+```
+
+每个 front matter 键会变成一个字段，下面的正文变成 `body`。在 Pages CMS 里打开 **Configuration**，描述这个文件夹：
+
+```yaml title=".pages.yml"
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    fields:
+      - name: title
+        type: string
+      - name: date
+        type: date
+      - name: cover
+        type: image
+      - name: body
+        type: rich-text
+```
+
+## 3. 告诉它媒体放在哪里
+
+找一个代码库里已有的图片，看内容是如何引用它的：
+
+| 框架                      | 代码库里的文件        | 内容中              | `input`          | `output`      |
+| ------------------------- | --------------------- | ------------------- | ---------------- | ------------- |
+| Astro、Next.js、Eleventy  | `public/uploads/a.jpg` | `/uploads/a.jpg`    | `public/uploads` | `/uploads`    |
+| Hugo                      | `static/images/a.jpg`  | `/images/a.jpg`     | `static/images`  | `/images`     |
+| Jekyll                    | `assets/img/a.jpg`     | `/assets/img/a.jpg` | `assets/img`     | `/assets/img` |
+
+把它加进 `.pages.yml`：
+
+```yaml
+media:
+  input: public/uploads
+  output: /uploads
+```
+
+在 Pages CMS 里保存配置。
+
+## 4. 保存并编辑
+
+这个例子覆盖了示例文章里的每个键。编辑自己的文件之前，先检查有没有额外的键。默认情况下，保存会移除未配置的键，使用 `i18n.scheme: fields` 的对象除外。先补上缺失的字段，或了解[内容合并选项](/configuration/)后再保存。
+
+在一个测试分支上，打开 Pages CMS 里的集合，比如上面的 **文章**。确认已有内容显示正确的值，修改后选择 **Save**。到 GitHub 上检查这次提交，确认只改了预期的值。站点会像平常的 push 一样重新构建。
+
+## 接下来
+
+- [字段](/configuration/fields/)：所有字段类型。
+- [集合与文件](/configuration/content/)：单文件、分组与文件名。
+- [邀请协作者](/guides/collaborators/)。

@@ -1,0 +1,138 @@
+---
+title: 集合与文件
+description: 用 content 键配置集合、单文件与侧边栏分组。
+---
+
+`content` 是一个列表，每一项是三种类型之一：
+
+- `collection`：共享字段的一个文件夹，比如博客文章。
+- `file`：一个独立文件，比如站点设置。
+- `group`：侧边栏里的一个分组，里面可以放其他项。
+
+## 集合
+
+把集合加进 `.pages.yml`，就能编辑一个文件夹里的文件：
+
+```yaml
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+```
+
+`path` 下每个符合扩展名的文件都是一条内容。新建的内容也放在这里，文件名由 `filename` 模板决定。
+
+如果 GitHub 文件夹内容太多、加载超时，给集合设置 `large: true`。Pages CMS 会在同一个提交上读取文件夹，再分批加载文件；第一次加载会更久。之后的刷新会复用未变化文件的缓存文本。排序、搜索与分页仍然覆盖整个集合。
+
+在自托管的 Cloudflare Workers 上，冷启动重建必须落在单次请求的 CPU 与子请求限制内。大文件夹可能超出 Workers 免费额度，具体能放多少文件取决于文件大小与解析成本。冷加载超出限制时，使用 Workers Paid 或 Node 运行时。
+
+## 文件
+
+把文件加进 `.pages.yml`，就能单独编辑它：
+
+```yaml
+content:
+  - name: settings
+    label: 站点设置
+    type: file
+    path: data/settings.yml
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+```
+
+`path` 是包含文件名的完整路径。如果文件本身是顶层数组，比如作者列表，设置 `list: true`：
+
+```yaml
+- name: authors
+  type: file
+  path: data/authors.json
+  list: true
+  fields:
+    - name: name
+      type: string
+    - name: avatar
+      type: image
+```
+
+不写 `fields` 时，文件会以源码编辑器打开。
+
+## 分组
+
+分组只组织侧边栏，不改变内容存放的位置，可以嵌套。
+
+```yaml
+content:
+  - name: blog
+    label: 博客
+    type: group
+    items:
+      - name: posts
+        type: collection
+        path: content/posts
+        fields: [{ name: title, type: string }]
+      - name: authors
+        type: collection
+        path: content/authors
+        fields: [{ name: name, type: string }]
+```
+
+## 键
+
+| 键             | 适用           | 说明                                                                                       |
+| -------------- | -------------- | ------------------------------------------------------------------------------------------ |
+| `name`         | 全部           | **必填。** 唯一 ID，可用字母、数字、`-` 和 `_`。集合与文件（包括分组里的）之间不能重名。     |
+| `type`         | 全部           | **必填。** `collection`、`file` 或 `group`。                                                |
+| `label`        | 全部           | 侧边栏显示的名称，默认用 `name`。                                                           |
+| `icon`         | 集合、文件     | 侧边栏使用的 Hugeicons 名称，比如 `News01`。                                                |
+| `path`         | 集合、文件     | **必填。** 文件夹（集合）或文件路径（文件），相对代码库根目录，首尾不带 `/`。               |
+| `fields`       | 集合、文件     | 要编辑的[字段](/configuration/fields/)。                                                    |
+| `format`       | 集合、文件     | 文件如何解析，默认按扩展名推断。                                                            |
+| `delimiters`   | 集合、文件     | 自定义 front matter 分隔符，比如 `+++` 或 `["<!--", "-->"]`。                               |
+| `filename`     | 集合           | 新建文件的命名模板。                                                                        |
+| `view`         | 集合           | 列、排序、搜索与树形布局。                                                                  |
+| `subfolders`   | 集合           | 设为 `false` 时忽略子文件夹里的文件。                                                       |
+| `exclude`      | 集合           | 要忽略的文件名，比如 `[README.md]`。                                                        |
+| `list`         | 文件           | 文件是顶层数组时设为 `true`。                                                               |
+| `large`        | 集合           | 设为 `true` 时分批加载较大的 GitHub 文件夹，默认 `false`。                                  |
+| `create.label` | 集合           | **New entry** 按钮的文字，例如 `create: { label: 新增订阅邮件 }`。                          |
+| `operations`   | 集合、文件     | 关闭新建、重命名或删除。                                                                    |
+| `i18n`         | 集合、文件     | 翻译的存储方式，见[本地化](/configuration/localization/)。                                  |
+| `commit`       | 集合、文件     | 这块内容的提交信息与提交身份。                                                              |
+| `actions`      | 集合、文件     | 动作按钮。                                                                                  |
+| `items`        | 分组           | **必填。** 分组里的集合、文件与子分组。                                                     |
+
+## 操作
+
+默认情况下，编辑者可以新建、重命名和删除集合内容，也可以新建或删除单文件。把某个操作设为 `false` 即可关闭：
+
+```yaml
+- name: legal
+  type: collection
+  path: content/legal
+  operations:
+    create: false
+    delete: false
+```
+
+设置 `operations: false` 会关闭所有可用的操作，编辑者仍然可以修改已有内容。
+
+| 操作     | 集合默认 | 文件默认                     |
+| -------- | -------- | ---------------------------- |
+| `create` | `true`   | `true`：文件不存在时创建     |
+| `rename` | `true`   | 不可用                       |
+| `delete` | `true`   | `true`                       |
+
+操作对所有人生效，包括经理。它限制的是界面提供的能力，不是访问权限。
+
+## 侧边栏图标
+
+`icon` 接受 [Hugeicons 免费集](https://hugeicons.com/)里的 PascalCase 名称，比如 `News01` 或 `News01Icon`。未知名称会回退到默认图标。媒体库同样接受 `icon`。

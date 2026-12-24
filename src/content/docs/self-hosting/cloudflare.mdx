@@ -1,0 +1,77 @@
+---
+title: Cloudflare 部署
+description: 在 Cloudflare Workers 上用 D1 数据库运行 Pages CMS。
+---
+
+从一个用 Cloudflare 目标创建的项目开始。还没创建？先看[部署概览](/self-hosting/)。
+
+## 1. 创建数据库
+
+```bash
+npx wrangler login
+npx wrangler d1 create pagescms
+```
+
+## 2. 配置 Worker
+
+在 `wrangler.jsonc` 里填好 Worker 名称与路由、上面返回的数据库 ID，以及应用地址：
+
+```jsonc
+"d1_databases": [
+  {
+    "binding": "DATABASE",
+    "database_name": "pagescms",
+    "database_id": "YOUR_DATABASE_ID",
+    "migrations_dir": "node_modules/pagescms/drizzle",
+    "migrations_table": "__pagescms_core_d1_migrations"
+  }
+],
+"vars": {
+  "BETTER_AUTH_URL": "https://cms.example.com"
+}
+```
+
+其他生成的设置保持不变。
+
+## 3. 添加密钥
+
+```bash
+npm run setup:github-app -- --base-url cms.example.com --output terminal
+npx wrangler secret put BETTER_AUTH_SECRET
+npx wrangler secret put CRYPTO_KEY
+npx wrangler secret put GITHUB_APP_PRIVATE_KEY
+```
+
+按提示填入脚本输出的值。其余 GitHub App 凭据同样用 `wrangler secret put` 添加。升级时保留已有的 `BETTER_AUTH_SECRET` 与 `CRYPTO_KEY`。不要把密钥写进 `wrangler.jsonc`。
+
+需要实例管理页面时，把 `ADMIN_EMAILS` 作为 Worker 变量或密钥加入，值是已验证的登录邮箱，多个用逗号分隔。不设置时没有人是实例管理员。
+
+## 4. 迁移并部署
+
+```bash
+npm run migrate:remote
+npm run build
+npm run deploy
+```
+
+打开地址，用 GitHub 登录。
+
+## 注意
+
+- **上传。** 非 S3 的媒体上传默认上限是 `20971520` 字节（20 MiB），由 `PAGESCMS_MEDIA_MAX_BYTES` 控制，取值考虑了 Workers 128 MB 实例内存与 base64 编码的 JSON 请求。
+- **独立的缓存数据库。** 可以再建一个 D1 数据库，用 `CACHE_DATABASE` 绑定加入 `d1_databases`，迁移设置保持一致。
+- **本地密钥。** 构建可能把本地变量复制进 `dist/worker/.dev.vars` 供预览使用，不要把 `dist/` 放进共享的构建产物。
+- **套餐限制。** Workers 免费版每个请求只有 10 ms CPU，较大的保存与 Webhook 可能超出；D1 免费版还限制每日写入行数。团队使用建议 Workers Paid。
+
+## GitHub 登录偶发失败
+
+在 Workers 上，Better Auth 交换 GitHub 登录码或刷新令牌时可能不带 `User-Agent` 头，导致请求间歇性失败。优先升级到包含修复的版本。
+
+使用 pnpm 时，先在项目或工作区根目录执行 `pnpm why @better-auth/core` 确认版本。如果是 `1.7.25`，可以按下面的步骤打补丁（npm 会忽略 pnpm 补丁）：
+
+1. `pnpm patch @better-auth/core@1.7.25 --edit-dir .auth-fix`
+2. 打开 `.auth-fix/dist/social-providers/github.mjs`，在传给 `authorizationCodeRequest()` 的对象里，与 `redirectURI` 一起加上 `headers: { "User-Agent": "better-auth" },`；在传给 `refreshAccessToken()` 的对象里，与 `tokenEndpoint` 一起加同一行。
+3. `pnpm patch-commit .auth-fix`，删掉临时目录，提交生成的补丁、pnpm 设置与锁文件。
+4. 用 pnpm 重新构建部署，再登录验证。
+
+升级到包含修复的版本后，移除补丁与 `patchedDependencies` 条目。

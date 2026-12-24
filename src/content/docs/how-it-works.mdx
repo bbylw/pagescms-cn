@@ -1,0 +1,49 @@
+---
+title: 工作原理
+description: 分支、配置、草稿、保存、发布、权限与缓存，在 Pages CMS 里如何运作。
+---
+
+内容留在 GitHub 代码库。Pages CMS 编辑它，已有的部署流程发布它。
+
+## 分支与配置
+
+一个项目对应一个 GitHub 代码库。你一次只在一个分支上工作，每个分支读取自己的 `.pages.yml`，因此可以在分支上试验配置改动，再合并。
+
+`.pages.yml` 描述已经存在的文件：哪些可编辑、有哪些字段、媒体写到哪里。它不改变站点如何构建。详见[配置](/configuration/)。
+
+## 保存
+
+- **草稿。** 未保存的修改留在浏览器里，关掉标签页也不会丢，别人看不到。
+- **保存。** 每次保存都是当前分支上的一个提交。
+- **冲突。** 如果打开文件之后别人改过它，Pages CMS 会逐字段展示两个版本，由你选择后再保存。不会被静默覆盖。
+
+## 发布
+
+Pages CMS 把修改提交到 GitHub。如果托管平台会在每次推送到生产分支时重建，那么构建完成后修改就会上线。需要按需部署时，可以加一个[动作](/configuration/)。
+
+要检查一次部署，在 GitHub 上找到对应的提交，用它的哈希去对照平台上的构建记录。
+
+## 人
+
+- **经理（Managers）** 用 GitHub 登录，并对代码库有写入权限。他们可以做所有事：编辑、修改配置、邀请他人、运行动作。
+- **协作者（Collaborators）** 通过邮箱邀请，不需要 GitHub 账号。他们可以编辑 `.pages.yml` 暴露的内容与媒体，并运行配置好的动作。保存通过 GitHub App 提交。
+
+在托管版的 Pro 项目里，[角色](/guides/collaborators/)可以进一步限制协作者的范围。
+
+### 头像
+
+在账号设置里选择 JPEG、PNG 或 WebP，最大 5 MB。浏览器会裁成正方形并压缩后再保存。Pages CMS 只把压缩后的小图存进应用数据库。删除头像后，账号会显示自动生成的渐变图案。
+
+## 加一个 README 徽章
+
+给编辑者一个直达项目的入口。把 `OWNER` 和 `REPO` 换成 GitHub 账号与代码库名，然后把这段 Markdown 加进 README：
+
+```markdown
+[![Edit with Pages CMS](https://pagescms.org/assets/edit-with-pages-cms.svg)](https://app.pagescms.org/github/OWNER/REPO)
+```
+
+链接会在 Pages CMS 里打开项目，原有权限规则仍然生效。自托管时把 `https://app.pagescms.org` 换成自己的应用地址。
+
+## 缓存
+
+Pages CMS 会缓存 GitHub 的文件列表与内容。Webhook 在每次 push 时保持缓存新鲜，Pages CMS 也会定期复查。真实数据始终在 GitHub 上。如果看起来过期了，启用 `settings.cache`，在 **Cache** 页面清理。

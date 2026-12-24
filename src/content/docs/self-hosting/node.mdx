@@ -1,0 +1,56 @@
+---
+title: Node.js 部署
+description: 在服务器或容器里用 SQLite 或 libSQL 运行 Pages CMS。
+---
+
+从一个用 Node.js 目标创建的项目开始。还没创建？先看[部署概览](/self-hosting/)。
+
+## 1. 注册生产用 GitHub App
+
+```bash
+npm run setup:github-app -- --base-url cms.example.com
+```
+
+脚本会把 GitHub App 凭据、`CRYPTO_KEY` 与 `BETTER_AUTH_SECRET` 写进 `.env.production.local`。把这些值移到主机的密钥管理里，并在每次部署之间保持不变。
+
+## 2. 设置环境变量
+
+在主机的密钥存储里设置：
+
+- `BETTER_AUTH_URL`：公开地址，比如 `https://cms.example.com`。
+- `BETTER_AUTH_SECRET` 与 `CRYPTO_KEY`：使用脚本生成的值。手动安装时分别用 `openssl rand -base64 32` 生成。
+- `DATABASE_URL`：持久存储上的文件，比如 `file:/var/lib/pagescms/pagescms.db`；或一个 `libsql://` 地址加 `DATABASE_AUTH_TOKEN`。
+- `ADMIN_EMAILS`：你的已验证登录邮箱，用逗号分隔多个地址；不设置时没有人是实例管理员。
+- `PAGESCMS_MEDIA_MAX_BYTES`（可选）：覆盖服务端代理上传的 20 MiB 默认上限。GitHub 内容接口单文件上限 100 MB，建议不超过 50 MB。
+
+其余变量见项目里的环境变量说明。记得备份数据库。
+
+## 3. 构建并启动
+
+```bash
+npm install
+npm run migrate
+npm run build
+npm start
+```
+
+应用监听 3000 端口。换端口：`npm start -- --port 8080 --host 0.0.0.0`。用 systemd、PM2 之类的进程管理器守护它。
+
+## 4. 加一层反向代理
+
+在代理上终止 HTTPS，再转发到应用端口。代理必须用客户端 IP **覆盖** `X-Forwarded-For`，登录限流依赖这个头。不要把应用端口直接暴露出去。
+
+打开你的地址，用 GitHub 登录。
+
+## Docker Compose
+
+Node.js 模板自带 Dockerfile、Compose 文件与 `.dockerignore`，适合单实例加 SQLite。已经有 Node 项目时，从新模板里复制这三个文件，保留自己的配置与凭据。
+
+1. 在项目目录执行 `npm install` 生成 `package-lock.json`，与 Docker 文件一起提交。配置里引用了 `src/`、`plugins/` 之外的本地文件时，也要在 `.dockerignore` 里放行。
+2. 按上文注册 GitHub App。在 `.env.production.local` 里保留 App 凭据，把 `BETTER_AUTH_URL` 设为公开的 HTTPS 地址，保留 `BETTER_AUTH_SECRET` 与 `CRYPTO_KEY`，按需加 `ADMIN_EMAILS`。这个文件不要进 Git。
+3. 执行 `docker compose up -d --build`，用 `docker compose logs cms` 查看日志。容器启动前会先跑迁移；Compose 把命名卷 `cms-data` 挂到 `/data`，并设置 `DATABASE_URL=file:/data/pagescms.db`。
+4. 在主机上 `curl -I http://127.0.0.1:3000/` 确认响应，再按上文配置反向代理，打开公开地址登录。代理与容器在同一 Docker 网络时，可以转发到 `http://cms:3000`。
+
+在直接构建 Dockerfile 的主机上，运行时提供同样的环境变量，把流量转到 3000 端口，并挂载一个容器内 `node` 用户可写的持久卷到 `/data`。
+
+升级前先停服务并备份卷，再用 `docker compose up -d --build` 重建。要回滚，恢复上一版项目文件、锁文件与对应的数据库备份后重建。`docker compose down` 会保留卷，加 `-v` 才会删除。

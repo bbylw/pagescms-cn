@@ -1,0 +1,99 @@
+---
+const targets = [
+  {
+    id: "node",
+    name: "Node.js",
+    tag: "SQLite · libSQL",
+    code: `npm create pagescms@latest -- my-cms
+cd my-cms
+npm run setup:github-app -- --base-url cms.example.com
+npm run migrate && npm run build && npm start`,
+    note: "适合一台服务器或容器。数据库是 SQLite 文件，也可以连接 libSQL / Turso；进程交给 systemd 或 PM2 托管。",
+  },
+  {
+    id: "cloudflare",
+    name: "Cloudflare Workers",
+    tag: "D1 · 全球边缘",
+    code: `npm create pagescms@latest -- my-cms
+npx wrangler d1 create pagescms
+npm run migrate:remote && npm run build && npm run deploy`,
+    note: "创建 D1 数据库并把连接写进 wrangler.jsonc，密钥用 wrangler secret 注入。团队使用建议 Workers Paid。",
+  },
+  {
+    id: "vercel",
+    name: "Vercel",
+    tag: "实验性",
+    code: `npm create pagescms@latest -- my-cms
+vercel deploy`,
+    note: "向导里选择 Vercel 目标，按提示配置数据库与环境变量。适配器标记为实验性，升级前先在预览环境验证。",
+  },
+  {
+    id: "netlify",
+    name: "Netlify",
+    tag: "实验性",
+    code: `npm create pagescms@latest -- my-cms
+netlify deploy --prod`,
+    note: "向导里选择 Netlify 目标。与 Vercel 一样属于实验性适配器，生产环境请保留回滚路径。",
+  },
+];
+---
+
+<div class="lp-host__grid" data-host>
+  <div class="lp-host__intro">
+    <p>
+      托管版打开即用；需要把数据留在自己的域名下，就在自己的服务器上跑一份。两种方式读同一份
+      <code style="font-family:var(--lp-mono);font-size:12px;color:#e4633f">.pages.yml</code>，随时可以换。
+    </p>
+    <div class="lp-host__facts">
+      <span>MIT 许可</span>
+      <span>Node.js 22.19+</span>
+      <span>无需数据库服务</span>
+      <span>4 个部署目标</span>
+    </div>
+
+    <ul class="lp-host__why">
+      <li>
+        <b>内容不经过第三方</b>
+        <span>实例在你自己的域名下，GitHub App、数据库与会话都在你手里。</span>
+      </li>
+      <li>
+        <b>数据库可选</b>
+        <span>单机用 SQLite 文件；需要边缘部署就换 D1，或连接 libSQL / Turso。</span>
+      </li>
+      <li>
+        <b>升级可回滚</b>
+        <span>数据库与项目文件分开备份，升级前停服务、备份、再重建。</span>
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="lp-host__targets" role="tablist" aria-label="部署目标" aria-orientation="vertical">
+      {targets.map((target, index) => (
+        <button
+          class="lp-host__target"
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          data-host-tab={target.id}
+        >
+          <span>{target.name}</span>
+          <span>{target.tag}</span>
+        </button>
+      ))}
+    </div>
+
+    {targets.map((target, index) => (
+      <div class="lp-host__panel" data-host-panel={target.id} hidden={index !== 0} style="margin-top:16px">
+        <div class="lp-host__bar">
+          <span>终端 · {target.name}</span>
+          <button class="lp-copy" type="button" data-copy={target.code}>复制</button>
+        </div>
+        <pre class="lp-cmd">{target.code.split("\n").map((line, i) => (
+          <span class={i === 0 ? "accent" : ""}>{line}{"\n"}</span>
+        ))}</pre>
+        <div class="lp-host__note">{target.note}</div>
+      </div>
+    ))}
+  </div>
+</div>

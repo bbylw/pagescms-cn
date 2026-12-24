@@ -1,0 +1,70 @@
+---
+title: 部署概览
+description: 先把 Pages CMS 跑在自己的机器上，再选择 Node.js、Cloudflare Workers 或其他平台部署。
+---
+
+需要 Node.js 22.19 或更高版本，以及一个能注册 GitHub App 的 GitHub 账号。不需要数据库服务器。
+
+## 1. 创建项目
+
+```bash
+npm create pagescms@latest -- my-cms
+cd my-cms
+```
+
+按提示选择部署目标：Node.js、Cloudflare Workers，或实验性的 Vercel 与 Netlify 适配器。创建器会询问是否安装依赖、注册 GitHub App、初始化本地数据库。跳过了依赖安装的话，先在项目目录里执行 `npm install`。
+
+## 2. 注册 GitHub App
+
+```bash
+npm run setup:github-app
+```
+
+选择本地开发，App URL 用 `http://localhost:3000`，再给它一个公开的 Webhook 地址，比如 [smee.io](https://smee.io) 频道。
+
+## 3. 启动
+
+启动之前，把 `.env.local` 里的 `ADMIN_EMAILS` 设为你的已验证登录邮箱，才能进入实例管理页面。多个地址用逗号分隔；不设置时没有人是实例管理员，第一个用户也不会自动升级。
+
+```bash
+npm run migrate -- --local
+npm run dev
+```
+
+打开 `http://localhost:3000`，用 GitHub 登录。
+
+如果用了 smee.io，在另一个终端转发 Webhook：
+
+```bash
+npx smee-client --url <你的-smee-地址> --target http://localhost:3000/api/webhook/github
+```
+
+## 4. 选择部署目标
+
+| 运行时                 | 数据            | 适合                                          | 详情                                        |
+| ---------------------- | --------------- | --------------------------------------------- | ------------------------------------------- |
+| **Node.js**            | SQLite 或 libSQL | VPS、容器、PaaS；需要持久磁盘                 | [Node.js 部署](/self-hosting/node/)         |
+| **Cloudflare Workers** | D1              | 无服务器、按请求计费、全球边缘                | [Cloudflare 部署](/self-hosting/cloudflare/) |
+| Vercel、Netlify        | 外部数据库      | 实验性适配器，适合已有对应平台的团队          | 见项目里的适配器说明                        |
+
+两种主要方式使用同一份代码与配置，都支持 GitHub App、协作者、动作与本地化。
+
+## 需要准备的值
+
+部署时会用到这些变量，具体名称见各运行时的页面。
+
+| 变量                     | 作用                                            |
+| ------------------------ | ----------------------------------------------- |
+| `BETTER_AUTH_SECRET`     | 会话与令牌签名，至少 32 个字符的随机值           |
+| `CRYPTO_KEY`             | 加密 GitHub App 私钥等敏感数据，32 字节的 base64 |
+| `GITHUB_APP_ID`          | GitHub App 的 ID                                 |
+| `GITHUB_APP_PRIVATE_KEY` | GitHub App 的私钥，PEM 格式                      |
+| `BETTER_AUTH_URL`        | 实例的公开地址，如 `https://cms.example.com`     |
+
+生成随机值：
+
+```bash
+openssl rand -base64 32
+```
+
+部署完成后，把 `.pages.yml` 提交到要编辑的代码库，项目里就会出现对应内容。

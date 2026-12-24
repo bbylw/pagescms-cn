@@ -1,0 +1,420 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import EditorDemo from "@/components/landing/EditorDemo.astro";
+import ConfigTabs from "@/components/landing/ConfigTabs.astro";
+import FieldLab from "@/components/landing/FieldLab.astro";
+import SelfHost from "@/components/landing/SelfHost.astro";
+
+const frameworks = [
+  { name: "Astro", note: "内容集合" },
+  { name: "Hugo", note: "static" },
+  { name: "Next.js", note: "MDX" },
+  { name: "Jekyll", note: "posts" },
+  { name: "Eleventy", note: "11ty" },
+  { name: "Nuxt", note: "content" },
+  { name: "Gatsby", note: "GraphQL" },
+  { name: "Docusaurus", note: "docs" },
+  { name: "VitePress", note: "markdown" },
+  { name: "VuePress", note: "pages" },
+  { name: "SvelteKit", note: "routes" },
+];
+
+const commits = [
+  {
+    hash: "8c41d0a",
+    title: "调整首页主视觉文案",
+    detail: "content/pages/index.md",
+    author: "林一",
+    initial: "林",
+    time: "今天 09:42",
+  },
+  {
+    hash: "2be77f1",
+    title: "发布《在代码里，写一封长信》",
+    detail: "content/posts/letters.md",
+    author: "陈默",
+    initial: "陈",
+    time: "昨天 18:20",
+  },
+  {
+    hash: "f0a93c5",
+    title: "替换封面图并压缩到 1600px",
+    detail: "public/uploads/cover.jpg",
+    author: "Nadia",
+    initial: "N",
+    time: "昨天 11:05",
+  },
+  {
+    hash: "6d2e8b4",
+    title: "补上作者引用与 SEO 字段",
+    detail: "content/posts/letters.md",
+    author: "林一",
+    initial: "林",
+    time: "12 月 22 日",
+  },
+  {
+    hash: "c93b117",
+    title: "新增英文版本，保持同一份结构",
+    detail: "content/posts/letters.en.md",
+    author: "陈默",
+    initial: "陈",
+    time: "12 月 21 日",
+  },
+];
+---
+
+<SiteLayout
+  title="Pages CMS · 把内容写回代码"
+  description="Pages CMS 是一个开源的、以 GitHub 为内容底座的 CMS：Markdown、YAML、JSON 与媒体留在代码库，编辑者看到表单，保存即提交。"
+>
+  <div class="lp-rail" aria-label="章节" data-rail>
+    <span class="lp-rail__line" aria-hidden="true"></span>
+    <span class="lp-rail__fill" data-rail-fill aria-hidden="true"></span>
+    <a href="#how" data-rail-link="how">01 工作方式</a>
+    <a href="#config" data-rail-link="config">02 配置</a>
+    <a href="#fields" data-rail-link="fields">03 字段</a>
+    <a href="#history" data-rail-link="history">04 版本</a>
+    <a href="#frameworks" data-rail-link="frameworks">05 框架</a>
+    <a href="#craft" data-rail-link="craft">06 协作</a>
+    <a href="#selfhost" data-rail-link="selfhost">07 自托管</a>
+  </div>
+
+  <section class="lp-hero">
+    <div class="lp-shell lp-hero__grid">
+      <div class="lp-hero__copy">
+        <p class="lp-eyebrow">开源 · MIT · v3.8.1</p>
+        <h1>把内容，<br />写回代码<span class="lp-dot">。</span></h1>
+        <p class="lp-hero__lede">
+          Pages CMS 是一个开源的内容编辑器：Markdown、YAML、JSON 与媒体都留在 GitHub
+          代码库。编辑者看到的是<strong>表单</strong>，按下保存，得到的是<strong>一次提交</strong>。
+        </p>
+        <div class="lp-hero__cta">
+          <a class="lp-btn" href="https://app.pagescms.org" target="_blank" rel="noopener">打开 Pages CMS</a>
+          <a class="lp-textlink" href="/overview/">阅读文档</a>
+        </div>
+
+        <dl class="lp-hero__meta">
+          <div>
+            <dt>GitHub 星标</dt>
+            <dd>4.4k</dd>
+          </div>
+          <div>
+            <dt>支持的框架</dt>
+            <dd>11</dd>
+          </div>
+          <div>
+            <dt>内容数据库</dt>
+            <dd>0</dd>
+          </div>
+          <div>
+            <dt>当前版本</dt>
+            <dd>3.8.1</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lp-hero__stage" data-reveal>
+        <EditorDemo />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="how">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">01 / 工作方式</p>
+          <h2>一次保存，<br />一笔提交。</h2>
+        </div>
+        <p>
+          不引入内容数据库，也不要求编辑者会用 Git。表单写回 Markdown 与 YAML，
+          每一次保存都是代码库里一条可读的记录，沿用你已有的部署流水线。
+        </p>
+      </div>
+
+      <div class="lp-flow" data-reveal>
+        <div class="lp-flow__step">
+          <span class="lp-flow__idx">01</span>
+          <svg class="lp-flow__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <rect x="5" y="4" width="22" height="24"></rect>
+            <path d="M10 11h12M10 16h12M10 21h7"></path>
+          </svg>
+          <h3>编辑</h3>
+          <p>在浏览器里填表单、传图片、拖区块。字段来自 .pages.yml，界面自动生成。</p>
+        </div>
+        <div class="lp-flow__step">
+          <span class="lp-flow__idx">02</span>
+          <svg class="lp-flow__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="9" cy="8" r="3"></circle>
+            <circle cx="9" cy="24" r="3"></circle>
+            <circle cx="23" cy="16" r="3"></circle>
+            <path d="M9 11v10M12 16h8"></path>
+          </svg>
+          <h3>提交</h3>
+          <p>保存即写入当前分支。作者、时间、差异都记在提交里，可对比、可回滚。</p>
+        </div>
+        <div class="lp-flow__step">
+          <span class="lp-flow__idx">03</span>
+          <svg class="lp-flow__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M16 5v14"></path>
+            <path d="M10 13l6 6 6-6"></path>
+            <path d="M5 24h22"></path>
+          </svg>
+          <h3>构建</h3>
+          <p>Vercel、Cloudflare Pages、Netlify 照常收到 push，预览与线上部署不需要改。</p>
+        </div>
+      </div>
+
+      <div class="lp-work">
+        <article class="lp-commitcard" data-reveal>
+          <div class="lp-commitcard__head">
+            <span>提交 · main</span>
+            <span>a1f9c2d</span>
+          </div>
+          <div class="lp-commitcard__msg">更新文章「在代码里，写一封长信」</div>
+          <div class="lp-commitcard__meta">
+            <span>林一</span>
+            <span>1 个文件改变</span>
+            <span>+3 −1</span>
+          </div>
+          <div class="lp-diff" aria-label="提交差异示例">
+            <div class="del">- title: 在代码里写一封长信</div>
+            <div class="add">+ title: 在代码里，写一封长信</div>
+            <div class="add">+ date: 2026-12-24</div>
+            <div class="add">+ cover: /uploads/letters.jpg</div>
+          </div>
+        </article>
+
+        <ul class="lp-verdict" data-reveal>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 12.5l5 5L20 6.5"></path>
+            </svg>
+            <div>
+              <strong>保存即提交</strong>
+              <span>没有“发布”按钮把内容搬进另一个系统。代码库里的文件就是最终版本。</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 3v18M3 12h18"></path>
+            </svg>
+            <div>
+              <strong>冲突不覆盖</strong>
+              <span>文件被别人改过，Pages CMS 会逐字段展示两个版本，由你选择后再保存。</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 7h14M5 12h14M5 17h9"></path>
+            </svg>
+            <div>
+              <strong>流水线不变</strong>
+              <span>同一个分支、同一次 push、同一套构建。预览链接与回滚沿用现有习惯。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="config">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">02 / 配置</p>
+          <h2>一个 YAML，<br />描述整个后台。</h2>
+        </div>
+        <p>
+          .pages.yml 放在代码库根目录，说明哪些文件夹可编辑、每个文件有哪些字段、上传写到哪里。
+          它只描述已有的文件，不改变站点如何构建。
+        </p>
+      </div>
+      <div data-reveal>
+        <ConfigTabs />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="fields">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">03 / 字段</p>
+          <h2>为内容建模，<br />而不是为数据库。</h2>
+        </div>
+        <p>
+          从单行文本到区块，8 种常见字段覆盖文章、页面、设置与媒体。选一个类型，看看它在界面里长什么样，
+          以及对应的配置写法。
+        </p>
+      </div>
+      <div data-reveal>
+        <FieldLab />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="history">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">04 / 版本</p>
+          <h2>版本历史，<br />就是编辑历史。</h2>
+        </div>
+        <p>
+          谁在什么时候改了什么，提交里写得清清楚楚。审阅、对比、回滚，用的是 Git 原生的能力，
+          不需要另一套审计系统。
+        </p>
+      </div>
+
+      <div class="lp-ledger" data-reveal>
+        <div class="lp-ledger__row lp-ledger__row--head" aria-hidden="true">
+          <span class="lp-hash">提交</span>
+          <span class="lp-commitmsg">说明</span>
+          <span class="lp-author">作者</span>
+          <span class="lp-time">时间</span>
+        </div>
+        {commits.map((commit) => (
+          <div class="lp-ledger__row">
+            <span class="lp-hash">{commit.hash}</span>
+            <span class="lp-commitmsg"><b>{commit.title}</b><br /><span>{commit.detail}</span></span>
+            <span class="lp-author">
+              <span class="lp-avatar" aria-hidden="true">{commit.initial}</span>
+              {commit.author}
+            </span>
+            <span class="lp-time">{commit.time}</span>
+          </div>
+        ))}
+      </div>
+      <div class="lp-ledger__note">
+        <span>每一次保存都可对比、可回滚、可审阅</span>
+        <span style="font-family:var(--lp-mono)">git log --follow content/posts/letters.md</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="frameworks">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">05 / 框架</p>
+          <h2>它不挑框架。</h2>
+        </div>
+        <p>
+          只要站点从文件读取内容，就能用 Pages CMS。Hugo 的 static、Astro 的 content
+          collections、Next.js 的 MDX，配置一次，共用同一套字段与媒体目录。
+        </p>
+      </div>
+    </div>
+
+    <div class="lp-marquee" data-reveal>
+      <div class="lp-marquee__track">
+        {[0, 1].map((copy) => (
+          <div style="display:flex" aria-hidden={copy === 1 ? "true" : undefined}>
+            {frameworks.map((framework) => (
+              <span class="lp-marquee__item">
+                <b>{framework.name}</b>
+                <span>{framework.note}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="lp-shell">
+      <div class="lp-frameworks__foot">
+        <span>只读文件，就能工作</span>
+        <span>同一份 .pages.yml 通用</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="craft">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">06 / 协作</p>
+          <h2>给编辑者表单，<br />给团队历史。</h2>
+        </div>
+        <p>
+          邀请同事不需要 GitHub 账号。草稿留在浏览器里，冲突逐字段解决，多语言与富文本都在同一套结构里。
+        </p>
+      </div>
+
+      <div class="lp-craft" data-reveal>
+        <div class="lp-craft__item">
+          <svg class="lp-craft__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="11" r="4"></circle>
+            <path d="M5 26c0-4 3-7 7-7s7 3 7 7"></path>
+            <path d="M21 8h7M24.5 4.5v7"></path>
+          </svg>
+          <h3>邮件邀请</h3>
+          <p>经理用 GitHub 登录，协作者用邮箱进入。权限只覆盖配置开放的内容与媒体。</p>
+        </div>
+        <div class="lp-craft__item">
+          <svg class="lp-craft__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M6 6h20v16H14l-5 4v-4H6z"></path>
+            <path d="M11 11h10M11 16h6"></path>
+          </svg>
+          <h3>草稿与冲突</h3>
+          <p>未保存的修改留在本地，关掉标签页也不会丢。别人先改了同一文件，保存前先做选择。</p>
+        </div>
+        <div class="lp-craft__item">
+          <svg class="lp-craft__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M4 9h12M4 16h9M4 23h12"></path>
+            <path d="M20 6h8v20h-8z"></path>
+            <path d="M23 12h2M23 17h2M23 22h2"></path>
+          </svg>
+          <h3>本地化与富文本</h3>
+          <p>按文件或按字段组织多语言内容；富文本保存为干净的 Markdown，不锁定编辑器。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-host" id="selfhost">
+    <div class="lp-shell">
+      <div class="lp-section__head">
+        <div>
+          <p class="lp-eyebrow">07 / 自托管</p>
+          <h2>数据留在<br />自己的域名下。</h2>
+        </div>
+        <p>
+          托管版免费起步；需要完全掌控时，用同一条命令生成自己的实例。SQLite、D1 或 libSQL，
+          选一个你熟悉的部署目标。
+        </p>
+      </div>
+      <div data-reveal>
+        <SelfHost />
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-closing">
+    <svg class="lp-seal" viewBox="0 0 150 150" aria-hidden="true">
+      <rect x="4" y="4" width="142" height="142" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <rect x="12" y="12" width="126" height="126" fill="none" stroke="currentColor" stroke-width="1"></rect>
+      <text x="24" y="66">内容</text>
+      <text x="24" y="112">即版本</text>
+    </svg>
+
+    <div class="lp-shell">
+      <p class="lp-eyebrow" style="justify-content:center">开始</p>
+      <h2>下一篇内容，<br />从一次提交开始。</h2>
+      <p>
+        打开托管版立刻编辑，或读一遍文档，把 .pages.yml 加进你的代码库。
+        免费、开源、MIT 许可。
+      </p>
+      <div class="lp-closing__actions">
+        <a class="lp-btn" href="https://app.pagescms.org" target="_blank" rel="noopener">打开 Pages CMS</a>
+        <a class="lp-btn lp-btn--ghost" href="/quick-start/">从快速开始读起</a>
+      </div>
+      <div class="lp-closing__facts">
+        <span>托管版免费</span>
+        <span>Pro $24 / 项目 / 月</span>
+        <span>自托管 MIT</span>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,102 @@
+---
+/* The hero's working miniature: a real form, a real save button, and the
+   commit it produces. Nothing is a screenshot. */
+---
+
+<div class="lp-editor" data-editor>
+  <div class="lp-editor__card">
+    <div class="lp-editor__bar">
+      <span class="lp-editor__repo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 5.5h6l2 2h8v11H4z"></path>
+        </svg>
+        <span>acme/journal</span>
+      </span>
+      <span class="lp-branch">main</span>
+    </div>
+
+    <div class="lp-editor__tabs" role="tablist" aria-label="内容类型">
+      <button class="lp-editor__tab" type="button" role="tab" aria-selected="true" data-editor-tab="post">文章</button>
+      <button class="lp-editor__tab" type="button" role="tab" aria-selected="false" data-editor-tab="page">页面</button>
+      <button class="lp-editor__tab" type="button" role="tab" aria-selected="false" data-editor-tab="media">媒体</button>
+    </div>
+
+    <div class="lp-editor__body" data-editor-panel="post">
+      <label class="lp-field">
+        <span class="lp-field__label">标题 <em>string</em></span>
+        <input class="lp-input" type="text" value="在代码里，写一封长信" data-editor-title />
+      </label>
+      <div class="lp-field--row">
+        <label class="lp-field">
+          <span class="lp-field__label">日期 <em>date</em></span>
+          <input class="lp-input" type="text" value="2026-12-24" />
+        </label>
+        <label class="lp-field">
+          <span class="lp-field__label">作者 <em>string</em></span>
+          <input class="lp-input" type="text" value="林一" />
+        </label>
+      </div>
+      <label class="lp-field">
+        <span class="lp-field__label">摘要 <em>text</em></span>
+        <textarea class="lp-textarea" rows="2">内容不必离开代码库。编辑者看到表单，保存时写入一次提交。</textarea>
+      </label>
+      <div class="lp-field">
+        <span class="lp-field__label">封面 <em>image</em></span>
+        <div class="lp-media">
+          <span class="lp-media__thumb" aria-hidden="true"></span>
+          <span class="lp-media__meta">
+            <strong>letters/cover.jpg</strong>
+            1.2 MB · 1600 × 900
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-editor__body" data-editor-panel="page" hidden>
+      <label class="lp-field">
+        <span class="lp-field__label">标题 <em>string</em></span>
+        <input class="lp-input" type="text" value="关于这本刊物" />
+      </label>
+      <label class="lp-field">
+        <span class="lp-field__label">路径 <em>string</em></span>
+        <input class="lp-input" type="text" value="content/pages/about.md" />
+      </label>
+      <label class="lp-field">
+        <span class="lp-field__label">正文 <em>rich-text</em></span>
+        <textarea class="lp-textarea" rows="3">我们相信，内容应该和代码一起被版本管理。</textarea>
+      </label>
+    </div>
+
+    <div class="lp-editor__body" data-editor-panel="media" hidden>
+      <div class="lp-field__label">上传目录 <em>public/uploads</em></div>
+      <div class="lp-media">
+        <span class="lp-media__thumb" aria-hidden="true"></span>
+        <span class="lp-media__meta"><strong>letters/cover.jpg</strong>1600 × 900 · JPEG</span>
+      </div>
+      <div class="lp-media">
+        <span class="lp-media__thumb" aria-hidden="true"></span>
+        <span class="lp-media__meta"><strong>letters/portrait.webp</strong>1200 × 1500 · WebP</span>
+      </div>
+      <p class="lp-media__meta" style="margin:0">媒体随内容一起提交，也可以接入 S3 或 R2。</p>
+    </div>
+
+    <div class="lp-commit" data-commit>
+      <div>
+        <div class="lp-commit__inner">
+          <div><b>feat(content)</b> 更新文章「<span data-commit-title>在代码里，写一封长信</span>」</div>
+          <div><span class="lp-commit__hash" data-commit-hash>a1f9c2d</span> · 已推送到 main · GitHub Actions 构建中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-editor__foot">
+      <span class="lp-editor__status"><i></i><span data-editor-status>main · 没有未保存的修改</span></span>
+      <button class="lp-save" type="button" data-save>保存并提交</button>
+    </div>
+  </div>
+
+  <div class="lp-stamp" aria-hidden="true">
+    已提交
+    <small>COMMITTED</small>
+  </div>
+</div>

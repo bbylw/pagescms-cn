@@ -1,0 +1,148 @@
+---
+const fields = [
+  { id: "string", label: "单行文本", type: "string" },
+  { id: "text", label: "多行文本", type: "text" },
+  { id: "rich-text", label: "富文本", type: "rich-text" },
+  { id: "image", label: "图片", type: "image" },
+  { id: "date", label: "日期", type: "date" },
+  { id: "select", label: "选择", type: "select" },
+  { id: "reference", label: "引用", type: "reference" },
+  { id: "block", label: "区块", type: "block" },
+];
+---
+
+<div class="lp-lab" data-lab>
+  <ul class="lp-lab__list" role="tablist" aria-label="字段类型" aria-orientation="vertical">
+    {fields.map((field, index) => (
+      <li>
+        <button
+          class="lp-lab__btn"
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          data-lab-tab={field.id}
+        >
+          <span>{field.label}</span>
+          <code>{field.type}</code>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="lp-lab__panel">
+    <div class="lp-lab__head">
+      <h3 data-lab-title>单行文本</h3>
+      <span data-lab-type>string</span>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="string">
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">标题</span>
+        <input class="lp-input" type="text" value="把内容写回代码" />
+      </div>
+      <pre class="lp-lab__yaml">- name: title
+  <b>type: string</b>
+  required: true</pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="text" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">摘要 <em>0 / 280</em></span>
+        <textarea class="lp-textarea" rows="3">内容不必离开代码库。编辑者看到表单，保存时写入一次提交。</textarea>
+      </div>
+      <pre class="lp-lab__yaml">- name: excerpt
+  <b>type: text</b>
+  maxlength: 280</pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="rich-text" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">正文</span>
+        <div class="lp-input" style="min-height:96px">
+          <div style="display:flex;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--lp-line);font-family:var(--lp-mono);font-size:11px;color:var(--lp-soft)">
+            <span>B</span><span><em>I</em></span><span>H2</span><span>链接</span><span>列表</span>
+          </div>
+          <p style="margin:10px 0 0;font-size:13px;line-height:1.8">正文支持标题、列表、链接与引用，保存后是干净的 Markdown。</p>
+        </div>
+      </div>
+      <pre class="lp-lab__yaml">- name: body
+  <b>type: rich-text</b></pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="image" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">封面</span>
+        <div class="lp-media">
+          <span class="lp-media__thumb" aria-hidden="true"></span>
+          <span class="lp-media__meta"><strong>letters/cover.jpg</strong>1600 × 900 · JPEG</span>
+        </div>
+      </div>
+      <pre class="lp-lab__yaml">- name: cover
+  <b>type: image</b></pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="date" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">发布日期</span>
+        <span class="lp-date-mini">
+          2026-12-24
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="4" y="5.5" width="16" height="14" rx="1"></rect>
+            <path d="M4 10h16M8 3.5v4M16 3.5v4"></path>
+          </svg>
+        </span>
+      </div>
+      <pre class="lp-lab__yaml">- name: date
+  <b>type: date</b>
+  format: YYYY-MM-DD</pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="select" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">状态</span>
+        <select class="lp-select-mini">
+          <option>草稿</option>
+          <option selected>审阅中</option>
+          <option>已发布</option>
+        </select>
+      </div>
+      <pre class="lp-lab__yaml">- name: status
+  <b>type: select</b>
+  options:
+    values: [draft, review, published]</pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="reference" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">作者</span>
+        <div class="lp-ref">
+          <span class="lp-ref__thumb" aria-hidden="true"></span>
+          <span class="lp-ref__meta"><strong>林一</strong>content/authors/lin-yi.md</span>
+        </div>
+      </div>
+      <pre class="lp-lab__yaml">- name: author
+  <b>type: reference</b>
+  collection: authors</pre>
+    </div>
+
+    <div class="lp-panel" data-lab-panel="block" hidden>
+      <div class="lp-lab__preview">
+        <span class="lp-field__label">页面区块</span>
+        <div class="lp-input" style="display:grid;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid var(--lp-line);padding-bottom:6px">
+            <span>主视觉</span><span style="font-family:var(--lp-mono);font-size:10px;color:var(--lp-soft)">hero</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid var(--lp-line);padding-bottom:6px">
+            <span>引言</span><span style="font-family:var(--lp-mono);font-size:10px;color:var(--lp-soft)">quote</span>
+          </div>
+          <div style="font-size:12px;color:var(--lp-accent)">+ 添加区块</div>
+        </div>
+      </div>
+      <pre class="lp-lab__yaml">- name: blocks
+  <b>type: block</b>
+  blocks:
+    - name: hero
+    - name: quote</pre>
+    </div>
+  </div>
+</div>

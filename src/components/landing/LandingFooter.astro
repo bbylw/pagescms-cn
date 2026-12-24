@@ -1,0 +1,53 @@
+---
+import Mark from "./Mark.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="lp-footer">
+  <div class="lp-shell">
+    <div class="lp-footer__grid">
+      <div class="lp-footer__brand">
+        <a class="lp-brand" href="/">
+          <Mark />
+          <span>Pages CMS</span>
+        </a>
+        <p>把 Markdown、YAML、JSON 与媒体留在代码库，让编辑在浏览器里完成。开源，MIT 许可。</p>
+      </div>
+
+      <div>
+        <h3>产品</h3>
+        <ul>
+          <li><a href="https://app.pagescms.org" target="_blank" rel="noopener">打开应用</a></li>
+          <li><a href="#config">配置</a></li>
+          <li><a href="#fields">字段类型</a></li>
+          <li><a href="#selfhost">自托管</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>文档</h3>
+        <ul>
+          <li><a href="/overview/">概览</a></li>
+          <li><a href="/quick-start/">快速开始</a></li>
+          <li><a href="/reference/">配置参考</a></li>
+          <li><a href="/self-hosting/">部署指南</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>项目</h3>
+        <ul>
+          <li><a href="https://github.com/hunvreus/pagescms" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://pagescms.org/chat" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://github.com/sponsors/hunvreus" target="_blank" rel="noopener">赞助</a></li>
+          <li><a href="https://pagescms.org" target="_blank" rel="noopener">pagescms.org</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lp-footer__base">
+      <span>© {year} Pages CMS · MIT License</span>
+      <span>为写作者与开发者而作</span>
+    </div>
+  </div>
+</footer>

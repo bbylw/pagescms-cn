@@ -1,0 +1,134 @@
+---
+title: 本地化
+description: 多语言内容可以按文件存储，也可以把语言键放在同一个文件里。
+---
+
+本地化让编辑者维护多种语言的内容。它不翻译 Pages CMS 的界面。
+
+选择与站点现有存储方式一致的方案：
+
+- `files`：每种语言一个文件，比如 `about.md` 与 `about.fr.md`。
+- `fields`：语言键放在同一个文件里，比如 `title: { en: About, fr: À propos }`。
+
+## 1. 声明语言
+
+在 `.pages.yml` 根部：
+
+```yaml
+i18n:
+  default: en
+  locales:
+    - en
+    - code: fr
+      label: Français
+```
+
+语言代码必须与文件名或键里的完全一致。`label` 可省略，最多 50 种语言。
+
+## 2. 标记需要翻译的内容
+
+给有翻译的集合或文件加上 `i18n`，其余内容保持单语言。
+
+### 每种语言一个文件
+
+```yaml
+content:
+  - name: posts
+    type: collection
+    path: content/posts
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: rich-text
+```
+
+这样 `content/posts/about.md`（英文）会与 `content/posts/about.fr.md`（法文）配对。`path` 描述每种语言的文件放在哪里，这种方案里必填。
+
+**按文件名：**
+
+| 键          | 取值                                                                       | 默认     |
+| ----------- | -------------------------------------------------------------------------- | -------- |
+| `type`      | `filename`                                                                 | 必填     |
+| `position`  | `prefix` 或 `suffix`                                                       | 必填     |
+| `separator` | `.`、`_` 或 `-`                                                            | `.`      |
+| `default`   | `omit`：默认语言不带代码；`explicit`：总是带上，如 `about.en.md`。           | `explicit` |
+
+**按文件夹**，`type: folder`。以 `content/posts/guides/about.md`、`default: omit` 为例，法文会放到：
+
+| `position`                      | 法文文件                            |
+| ------------------------------- | ----------------------------------- |
+| `root`                          | `fr/content/posts/guides/about.md`  |
+| `collection`                    | `content/posts/fr/guides/about.md`  |
+| `parent`                        | `content/posts/guides/fr/about.md`  |
+| `custom` 且 `after: content`    | `content/fr/posts/guides/about.md`  |
+
+`after` 必须是精确的上级文件夹名。单文件支持文件名规则与 `root`、`parent`、`custom` 三种文件夹位置。
+
+使用 `default: omit` 时，看起来像翻译的文件名会被保留，比如英文文件不能叫 `about.fr.md`。
+
+### 语言键放在同一个文件
+
+```yaml
+content:
+  - name: home
+    type: file
+    path: data/home.json
+    i18n:
+      scheme: fields
+    fields:
+      - name: title
+        type: string
+        localized: true
+      - name: published
+        type: boolean
+```
+
+`data/home.json` 可能是：
+
+```json
+{
+  "title": { "en": "Home", "fr": "Accueil" },
+  "published": true
+}
+```
+
+使用 `scheme: fields` 时，保存已有对象会保留未配置的键，即使`settings.content.merge`关闭。数组仍然整体替换。
+
+标记 `localized: true` 的字段每种语言保存一个值，未标记的字段共享。`localized` 放在哪一层决定结构：
+
+| `localized: true` 放在 | 存储为                                          |
+| ---------------------- | ----------------------------------------------- |
+| 字段上                 | `title: { en: …, fr: … }`                       |
+| 对象上                 | `hero: { en: { title: … }, fr: { title: … } }`  |
+| 列表上                 | 每种语言一个独立列表                            |
+| 内容根上               | `{ en: { title: … }, fr: { title: … } }`        |
+
+只标记一层，不要在已经本地化的范围里再次添加 `localized`。
+
+这种方案适用于 JSON、YAML、TOML 及其 front matter 变体。Markdown 的 `body` 无法在单文件内本地化，需要按文件分开。
+
+## 单独设置语言
+
+集合或文件默认继承项目的所有语言。要使用子集，在它的 `i18n` 里设置 `locales`，这会替换项目语言列表。如果子集不包含项目默认语言，还要设置 `default`。
+
+```yaml
+i18n:
+  scheme: files
+  locales: [en, de]
+  path: { type: filename, position: suffix }
+```
+
+## 需要注意
+
+- 缺失的翻译不会回退到其他语言，显示什么由站点决定。
+- 必填的本地化字段在每种语言里都需要有值。
+- Pages CMS 不认识的键会被保留。
+- [引用字段](/configuration/fields/)在目标集合本地化时，会按当前语言挑选内容；模板里可以使用 `{locale}`。
+- 本地化沿用普通的新建、编辑、重命名与删除权限，没有按语言划分的权限。

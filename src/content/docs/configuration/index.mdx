@@ -1,0 +1,94 @@
+---
+title: 配置总览
+description: .pages.yml 的结构：告诉 Pages CMS 可以编辑什么。
+---
+
+`.pages.yml` 放在代码库根目录，描述哪些文件夹和文件可以编辑、各自有哪些字段、上传写到哪里。它描述已有文件，不改变站点如何构建。
+
+## 编辑它
+
+经理可以在任何项目里打开 **Configuration**，带校验与自动补全地编辑 `.pages.yml`，也可以像普通文件一样提交。每个分支读取自己的副本。
+
+未知的键会产生警告；类型错误等问题会阻止保存。应用发现分支配置损坏时，经理可以从侧边栏里标记为 **Invalid** 的 **Configuration** 进入编辑器。
+
+Pages CMS 接受常见的 2.x 配置写法。字段或组件带有非空 `fields` 列表时，默认 `type: object`。字段同时提供 `type` 与 `component` 时，解析出的组件决定类型。内容路径与媒体 `input` 的外层斜杠会被去掉，媒体 `output` 的尾部斜杠也会被去掉。旧写法 `settings: false`、`hide`、`cache` 与 `commit.message` 同样被接受。保存后的 YAML 保持原有的拼写与结构。
+
+## 导入
+
+如果已有 [Decap CMS](https://decapcms.org) 或 [Sveltia CMS](https://github.com/sveltia/sveltia-cms) 的配置，打开 **Configuration**，在设置面板或 **⋮** 菜单里选择 **Import…**。上传 YAML 或粘贴内容，Pages CMS 在浏览器里转换，不使用 AI。托管版的 Auto-generate 动作会把文件样本发送给 AI 提供方，是另一项独立功能。
+
+导入前先复制未保存的修改，因为导入会替换编辑器里的草稿。检查结果后再 **Save**，提交 `.pages.yml`。
+
+## 一个完整的例子
+
+```yaml title=".pages.yml"
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: cover
+        type: image
+      - name: seo
+        component: seo
+      - name: body
+        type: rich-text
+
+  - name: settings
+    label: 站点设置
+    type: file
+    path: data/settings.json
+    fields:
+      - name: title
+        type: string
+      - name: seo
+        component: seo
+
+components:
+  seo:
+    type: object
+    fields:
+      - name: description
+        type: text
+      - name: image
+        type: image
+
+actions:
+  - name: deploy
+    label: 部署站点
+    workflow: deploy.yml
+
+settings:
+  content:
+    merge: true
+```
+
+## 顶层键
+
+| 键                       | 说明                                     |
+| ------------------------ | ---------------------------------------- |
+| [`content`](/configuration/content/)     | 集合、单文件与侧边栏分组                 |
+| [`media`](/configuration/media/)         | 上传存到哪里，以及写进内容的路径         |
+| [`components`](/configuration/)          | 可复用的字段定义                         |
+| [`i18n`](/configuration/localization/)   | 内容语言                                 |
+| [`actions`](/configuration/)             | 运行 GitHub Actions 工作流的按钮         |
+| [`settings`](/configuration/)            | 保存、提交信息、缓存与配置编辑           |
+
+大多数项目只需要 `content` 与 `media`。字段类型见[字段](/configuration/fields/)。
+
+## 给 AI 助手
+
+[精简配置参考](/reference/)把完整格式压缩在一页里。Pages CMS 用它生成配置，也很适合作为编码助手的上下文。

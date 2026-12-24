@@ -1,0 +1,78 @@
+---
+title: 媒体
+description: 配置上传存到哪里，以及写进内容的是什么路径。
+---
+
+`media` 定义图片字段、文件字段与富文本里的图片使用哪些媒体库。每个库有两个路径：
+
+- `input`：代码库里存文件的文件夹。
+- `output`：站点对外提供这些文件的公开路径，也是写进内容的值。
+
+```yaml
+media:
+  input: public/uploads
+  output: /uploads
+```
+
+这样上传 `photo.jpg` 会存到 `public/uploads/photo.jpg`，字段里写入 `/uploads/photo.jpg`。站点必须能提供这个路径，Pages CMS 不负责配置它。不知道填什么，可以看[快速开始](/quick-start/)里的对照表。
+
+批量上传时，可以在进度提示里选择 **Cancel** 跳过剩余文件，当前文件会传完。已经上传的文件保留在媒体库里。
+
+## 简写
+
+用字符串时，它作为 `input`，`output` 是同一路径加前导 `/`：
+
+```yaml
+media: uploads # input: uploads, output: /uploads
+```
+
+## 多个媒体库
+
+用列表给不同内容分配不同文件夹或文件类型。每个库需要唯一的 `name`：
+
+```yaml
+media:
+  - name: images
+    label: 图片
+    icon: Image01
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: 文档
+    input: public/files
+    output: /files
+    categories: [document, spreadsheet]
+```
+
+字段默认使用第一个库，也可以用 `options.media` 指定：
+
+```yaml
+- name: brochure
+  type: file
+  options:
+    media: documents
+```
+
+## 键
+
+| 键           | 说明                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| `input`      | **必填。** 代码库里的文件夹，首尾不带 `/`。                                                             |
+| `output`     | **必填。** 写进内容的公开路径，尾部不带 `/`，可以是完整 URL。                                           |
+| `name`       | **列表里必填。** 唯一 ID，供 `options.media` 引用。                                                     |
+| `label`      | 侧边栏显示的名称。                                                                                     |
+| `icon`       | 侧边栏使用的 Hugeicons 名称，比如 `Image01`。                                                          |
+| `categories` | 允许的文件类别：`image`、`document`、`video`、`audio`、`compressed`、`code`、`font`、`spreadsheet`。    |
+| `extensions` | 允许的扩展名，比如 `[jpg, png, webp]`，会覆盖 `categories`。                                            |
+| `rename`     | 重命名上传：`false` 保留原名（默认），`true` 或 `safe` 转为 URL 安全，`random` 生成唯一名称。           |
+| `maxsize`    | 上传大小上限，单位为字节（`2097152`）或 `500KB`、`2MB`、`1GB` 这样的单位（按 1024 进制）。              |
+| `commit`     | 这个媒体库的提交信息与提交身份。                                                                        |
+| `actions`    | 媒体库页面上的动作按钮。                                                                                |
+
+图片、文件与富文本字段可以单独覆盖允许的类型、`rename` 与 `maxsize`。
+
+## 云端存储
+
+托管版 Pro 可以把媒体库放在兼容 S3 的存储桶里，而不是代码库。自托管实例不包含这项能力。配置方式见 Pages CMS 文档里的 Cloud storage 指南。

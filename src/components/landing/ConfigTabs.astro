@@ -1,0 +1,148 @@
+---
+/* Configuration on the left, the interface it produces on the right.
+   Hovering a key in the YAML lights up the field it drives. */
+---
+
+<div class="lp-config" data-config>
+  <div>
+    <div class="lp-tabs" role="tablist" aria-label="配置示例">
+      <button class="lp-tab" type="button" role="tab" aria-selected="true" data-config-tab="content">内容</button>
+      <button class="lp-tab" type="button" role="tab" aria-selected="false" data-config-tab="media">媒体</button>
+      <button class="lp-tab" type="button" role="tab" aria-selected="false" data-config-tab="fields">字段</button>
+    </div>
+
+    <div class="lp-panel" data-config-panel="content">
+      <div class="lp-code">
+        <div class="lp-code__bar"><span>.pages.yml</span><span>content</span></div>
+        <pre class="lp-code__body">
+          <code><span class="k">content</span><span class="p">:</span>
+  <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">posts</span>
+    <span class="k">label</span><span class="p">:</span> <span class="v">文章</span>
+    <span class="k">type</span><span class="p">:</span> <span class="v">collection</span>
+    <span class="k">path</span><span class="p">:</span> <span class="v">content/posts</span>
+    <span class="k">fields</span><span class="p">:</span>
+<span data-yaml-field="title">      <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">title</span>
+        <span class="k">type</span><span class="p">:</span> <span class="v">string</span>
+</span><span data-yaml-field="date">      <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">date</span>
+        <span class="k">type</span><span class="p">:</span> <span class="v">date</span>
+</span><span data-yaml-field="cover">      <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">cover</span>
+        <span class="k">type</span><span class="p">:</span> <span class="v">image</span>
+</span><span data-yaml-field="body">      <span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">body</span>
+        <span class="k">type</span><span class="p">:</span> <span class="v">rich-text</span>
+</span></code>
+        </pre>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-config-panel="media" hidden>
+      <div class="lp-code">
+        <div class="lp-code__bar"><span>.pages.yml</span><span>media</span></div>
+        <pre class="lp-code__body">
+          <code><span class="k">media</span><span class="p">:</span>
+<span data-yaml-field="input">  <span class="k">input</span><span class="p">:</span> <span class="v">public/uploads</span>
+</span><span data-yaml-field="output">  <span class="k">output</span><span class="p">:</span> <span class="v">/uploads</span>
+</span><span data-yaml-field="rename">  <span class="k">rename</span><span class="p">:</span> <span class="v">true</span>
+</span>
+<span class="c"># 上传的文件跟随内容一起提交</span></code>
+        </pre>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-config-panel="fields" hidden>
+      <div class="lp-code">
+        <div class="lp-code__bar"><span>.pages.yml</span><span>fields</span></div>
+        <pre class="lp-code__body">
+          <code><span class="p">-</span> <span class="k">name</span><span class="p">:</span> <span class="v">status</span>
+<span data-yaml-field="type">  <span class="k">type</span><span class="p">:</span> <span class="v">select</span>
+</span><span data-yaml-field="options">  <span class="k">options</span><span class="p">:</span>
+    <span class="k">values</span><span class="p">:</span> <span class="v">[draft, review, published]</span>
+    <span class="k">default</span><span class="p">:</span> <span class="v">draft</span>
+</span><span data-yaml-field="required">  <span class="k">required</span><span class="p">:</span> <span class="v">true</span>
+</span></code>
+        </pre>
+      </div>
+    </div>
+
+    <p class="lp-hint">悬停配置里的键，右侧对应的控件会亮起。</p>
+  </div>
+
+  <div class="lp-form" data-config-form>
+    <div class="lp-form__bar">
+      <span>编辑 · 文章</span>
+      <span>content/posts/hello-world.md</span>
+    </div>
+
+    <div class="lp-panel" data-config-form-panel="content">
+      <div class="lp-form__title">在代码里，写一封长信</div>
+      <div class="lp-form__body">
+        <div class="lp-field" data-form-field="title">
+          <span class="lp-field__label">标题 <em>string</em></span>
+          <input class="lp-input" type="text" value="在代码里，写一封长信" />
+        </div>
+        <div class="lp-field" data-form-field="date">
+          <span class="lp-field__label">日期 <em>date</em></span>
+          <input class="lp-input" type="text" value="2026-12-24" />
+        </div>
+        <div class="lp-field" data-form-field="cover">
+          <span class="lp-field__label">封面 <em>image</em></span>
+          <div class="lp-media">
+            <span class="lp-media__thumb" aria-hidden="true"></span>
+            <span class="lp-media__meta"><strong>letters/cover.jpg</strong>1600 × 900</span>
+          </div>
+        </div>
+        <div class="lp-field" data-form-field="body">
+          <span class="lp-field__label">正文 <em>rich-text</em></span>
+          <div class="lp-input" style="min-height:64px;color:var(--lp-soft)">
+            内容留在代码里。编辑者看到表单，保存时写入一次提交。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-config-form-panel="media" hidden>
+      <div class="lp-form__title">媒体</div>
+      <div class="lp-form__body">
+        <div class="lp-field" data-form-field="input">
+          <span class="lp-field__label">上传到 <em>input</em></span>
+          <div class="lp-input" style="border-style:dashed;text-align:center;color:var(--lp-soft)">
+            拖入文件，写入 public/uploads
+          </div>
+        </div>
+        <div class="lp-field" data-form-field="output">
+          <span class="lp-field__label">引用路径 <em>output</em></span>
+          <input class="lp-input" type="text" value="/uploads/cover.jpg" />
+        </div>
+        <div class="lp-field" data-form-field="rename">
+          <span class="lp-field__label">重命名 <em>rename</em></span>
+          <span class="lp-switch is-on" data-switch aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-config-form-panel="fields" hidden>
+      <div class="lp-form__title">状态</div>
+      <div class="lp-form__body">
+        <div class="lp-field" data-form-field="type">
+          <span class="lp-field__label">类型 <em>select</em></span>
+          <select class="lp-select-mini">
+            <option>草稿</option>
+            <option>审阅中</option>
+            <option>已发布</option>
+          </select>
+        </div>
+        <div class="lp-field" data-form-field="options">
+          <span class="lp-field__label">选项 <em>values</em></span>
+          <div class="lp-tags">
+            <span class="lp-tag lp-tag--on">draft</span>
+            <span class="lp-tag">review</span>
+            <span class="lp-tag">published</span>
+          </div>
+        </div>
+        <div class="lp-field" data-form-field="required">
+          <span class="lp-field__label">必填 <em>required</em></span>
+          <span class="lp-switch is-on" data-switch aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

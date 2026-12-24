@@ -1,0 +1,21 @@
+---
+/* The Pages CMS mark: a page with a folded corner and a vermilion commit dot.
+   Drawn once here; the favicon carries the same drawing. */
+interface Props {
+  class?: string;
+}
+const { class: cls = "lp-brand__mark" } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  class={cls}
+  aria-hidden="true"
+  fill="none"
+>
+  <path d="M6 2.5h13.5L26 9v20.5H6z" stroke="currentColor" stroke-width="1.5" />
+  <path d="M19.5 2.5V9H26" stroke="currentColor" stroke-width="1.5" />
+  <path d="M10.5 15h8.5M10.5 19h8.5M10.5 23h4.5" stroke="currentColor" stroke-width="1.3" />
+  <circle cx="25.2" cy="25.2" r="3.4" fill="var(--lp-accent, #b33a1c)" />
+</svg>

@@ -1,0 +1,143 @@
+---
+title: 字段
+description: 字段类型、通用键、列表与校验。
+---
+
+字段把文件里的键变成表单控件。每个字段有 `name`（文件里的键）与 `type`：
+
+```yaml
+fields:
+  - name: title
+    type: string
+    required: true
+  - name: tags
+    type: string
+    list: true
+```
+
+## 字段类型
+
+| 类型                  | 用途                                 | 存储为                       |
+| --------------------- | ------------------------------------ | ---------------------------- |
+| `string`              | 短文本：标题、姓名、slug             | 字符串                       |
+| `text`                | 纯多行文本：摘要、备注               | 字符串                       |
+| `rich-text`           | 带格式的内容                         | Markdown 或 HTML 字符串      |
+| `code`                | 代码片段，带语法高亮                 | 字符串                       |
+| `color`               | 颜色，可带透明度与预设               | 字符串                       |
+| `number`              | 价格、重量、排序                     | 数字                         |
+| `boolean`             | 开关                                 | `true` 或 `false`            |
+| `date`                | 日期与时间                           | 格式化字符串                 |
+| `select`              | 从固定列表里选择                     | 字符串或字符串列表           |
+| `reference`           | 指向另一个集合里的内容               | 字符串或字符串列表           |
+| `image`               | 媒体库里的图片                       | 路径或路径列表               |
+| `file`                | 文档与其他文件                       | 路径或路径列表               |
+| `object`              | 一组嵌套字段                         | 对象                         |
+| `block`               | 多种字段组合之一，用于页面搭建       | 带类型键的对象               |
+| `uuid`                | 稳定的唯一 ID                        | 字符串                       |
+
+自托管实例可以通过插件增加字段类型。
+
+## 每个字段都有的键
+
+| 键            | 说明                                                                       |
+| ------------- | -------------------------------------------------------------------------- |
+| `name`        | **必填。** 文件里的键，可用字母、数字、`-` 和 `_`。                         |
+| `type`        | **必填**（除非设置了 `component`）。上表里的类型之一。                      |
+| `component`   | 用组件代替 `type`。                                                        |
+| `label`       | 表单里显示的名称，默认用 `name`；设为 `false` 隐藏。                        |
+| `description` | 字段下方的帮助文字。                                                       |
+| `required`    | `true` 表示保存前必须有值。                                                |
+| `default`     | 新建内容时的默认值。                                                       |
+| `readonly`    | `true` 时只显示、不允许编辑，对嵌套内容同样生效。                           |
+| `hidden`      | `true` 时从表单里隐藏，但值仍会保存。                                       |
+| `list`        | 重复该字段，见下文。                                                       |
+| `pattern`     | 用正则校验 `string` 与 `text`。                                             |
+| `localized`   | 每种语言存一个值，见[本地化](/configuration/localization/)。                |
+| `options`     | 该类型特有的设置。                                                         |
+
+字段说明支持行内 Markdown 的粗体、斜体、代码与绝对 HTTPS 链接，链接在新标签页打开。HTML 标签与图片语法会按文本显示。说明超过 2,048 个字符时按纯文本显示。
+
+```yaml
+- name: slug
+  type: string
+  description: "使用**小写字母**，词之间用 `-` 连接。参考[写作规范](https://example.com/style)。"
+```
+
+## `body` 字段
+
+在 Markdown 等带 front matter 的文件里，名为 `body` 的字段对应 front matter 下方的正文，而不是 front matter 里的键。任何类型都可以，通常用 `rich-text`：
+
+```yaml
+fields:
+  - name: title
+    type: string
+  - name: body
+    type: rich-text
+```
+
+## 列表
+
+`list: true` 把任意字段变成可添加、删除、排序的列表：
+
+```yaml
+- name: tags
+  type: string
+  list: true
+```
+
+保存到 YAML 或 front matter 里可能是：
+
+```yaml
+tags: [news, launch]
+```
+
+**Add item** 追加一行。打开某一行的 **⋯** 菜单可以 **Insert above**、**Insert below** 或 **Duplicate**。副本紧跟在原项下面，已填写的 UUID 字段会获得新 ID；修改副本不会影响原项。
+
+**Reset block** 清空选中的区块及其字段，但保留这一行，便于换成别的区块；**Remove item** 删除整行。两者都会要求确认。
+
+用对象设置数量限制与折叠：
+
+```yaml
+- name: faq
+  type: object
+  list:
+    min: 1
+    max: 10
+    collapsible:
+      collapsed: true
+      summary: "{index}. {question}"
+  fields:
+    - name: question
+      type: string
+    - name: answer
+      type: rich-text
+```
+
+| `list` 键              | 说明                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `min`、`max`           | 最少与最多条数。                                                                       |
+| `collapsible`          | `object` 与 `block` 列表默认开启；设为 `false` 关闭，或用 `{ collapsed, summary }`。     |
+| `collapsible.collapsed`| `true` 时默认折叠。                                                                    |
+| `collapsible.summary`  | 折叠时显示的文本，`{index}` 是位置（从 1 开始），`{field}` 或 `{fields.field}` 是值。   |
+
+## 校验
+
+`required`、`list.min` / `list.max` 以及 `minlength` 等类型选项在保存前检查。`string` 与 `text` 还可以加 `pattern`：
+
+```yaml
+- name: slug
+  type: string
+  pattern: "^[a-z0-9-]+$"
+```
+
+配上解释规则的提示：
+
+```yaml
+- name: sku
+  type: string
+  pattern:
+    regex: "^[A-Z]{3}-[0-9]{4}$"
+    message: 请使用 ABC-1234 的格式
+```
+
+正则为 JavaScript 语法，并且要匹配整个值，记得用 `^` 与 `$` 锚定。

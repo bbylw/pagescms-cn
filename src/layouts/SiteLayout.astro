@@ -1,0 +1,34 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import LandingHeader from "@/components/landing/LandingHeader.astro";
+import LandingFooter from "@/components/landing/LandingFooter.astro";
+import "../styles/landing.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  socialImage="/og.png"
+  socialImageAlt="Pages CMS：把内容写回代码"
+  locale="zh-CN"
+>
+  <div class="lp" id="top">
+    <div class="lp-progress" data-progress aria-hidden="true"></div>
+    <LandingHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <LandingFooter />
+  </div>
+
+  <script>
+    import "../scripts/landing.client";
+  </script>
+</BaseLayout>
