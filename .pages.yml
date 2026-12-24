@@ -1,0 +1,17 @@
+content:
+  - name: docs
+    label: Documentation
+    type: collection
+    path: src/content/docs
+    filename: "{primary}.mdx"
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: body
+        type: rich-text
+  - name: example-partial
+    label: Example partial
+    type: file
+    path: src/content/partials/example.mdx
