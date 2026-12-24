@@ -16,6 +16,10 @@ const nimbusConfig = defineNimbusConfig({
   homeLabel: "首页",
   github: "https://github.com/hunvreus/pagescms",
   socialImageAlt: "Pages CMS：把内容写回代码",
+  head: [
+    { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+    { tag: "meta", attrs: { name: "theme-color", content: "#f5f1e7" } },
+  ],
   // The in-page review editor is a dev-only convenience; keep it off so the
   // site reads as the shipped design.
   review: { enabled: false },
