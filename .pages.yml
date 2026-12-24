@@ -1,17 +1,27 @@
+settings:
+  content:
+    merge: true
+
 content:
   - name: docs
-    label: Documentation
+    label: 文档
     type: collection
     path: src/content/docs
-    filename: "{primary}.mdx"
+    filename:
+      template: "{primary}.mdx"
+      field: create
+    view:
+      primary: title
+      layout: tree
+      node: index.mdx
     fields:
       - name: title
+        label: 标题
         type: string
+        required: true
       - name: description
+        label: 描述
         type: text
       - name: body
+        label: 正文
         type: rich-text
-  - name: example-partial
-    label: Example partial
-    type: file
-    path: src/content/partials/example.mdx
