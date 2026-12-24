@@ -14,6 +14,7 @@ content:
       primary: title
       layout: tree
       node: index.mdx
+    operations: false
     fields:
       - name: title
         label: 标题
