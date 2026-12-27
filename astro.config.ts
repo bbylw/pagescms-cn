@@ -49,6 +49,7 @@ const nimbusConfig = defineNimbusConfig({
         label: "指南",
         items: [
           { label: "编辑内容", link: "/guides/editing/" },
+          { label: "管理媒体", link: "/guides/media/" },
           { label: "协作者", link: "/guides/collaborators/" },
         ],
       },

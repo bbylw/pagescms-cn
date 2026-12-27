@@ -15,3 +15,5 @@ ignoredBuiltDependencies: # pnpm 10
   - workerd
 minimumReleaseAgeExclude:
     - cf@1.4.0
+    - '@fontsource-variable/inter@6.0.1'
+    - '@fontsource-variable/jetbrains-mono@6.0.1'
