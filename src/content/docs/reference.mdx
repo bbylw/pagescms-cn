@@ -31,8 +31,8 @@ content:
 
 `content` 是条目列表：
 
-- 集合：`{name, type: collection, path, label?, icon?, filename?, format?, delimiters?, fields?, view?, create?: {label}, large?: boolean, subfolders?, exclude?, operations?, commit?, actions?, i18n?}`。
-- 固定文件：`{name, type: file, path, label?, icon?, format?, delimiters?, fields?, list?, operations?, commit?, actions?, i18n?}`。`path` 包含确切文件名。`list: true` 表示整个文件是顶层数组。
+- 集合：`{name, type: collection, path, label?, icon?, filename?, format?, delimiters?, fields?, view?, create?: {label}, large?: boolean, subfolders?, exclude?, operations?, commit?, actions?, i18n?, site?}`。
+- 固定文件：`{name, type: file, path, label?, icon?, format?, delimiters?, fields?, list?, operations?, commit?, actions?, i18n?, site?}`。`path` 包含确切文件名。`list: true` 表示整个文件是顶层数组。
 - `operations: false` 关闭新建、重命名与删除，也可以用对象单独关闭某项。已有内容仍然可以编辑。
 - 分组：`{name, type: group, label?, icon?, items: [...]}`，里面放内容条目或嵌套分组。
 
@@ -48,7 +48,7 @@ GitHub 文件夹大到超时的集合可以设 `large: true`，启用分批读�
 
 ## 字段
 
-`fields` 是 `{name, type, label?, description?, required?, hidden?, readonly?, default?, list?, collapsible?, options?, fields?, localized?}` 的列表。除非 `required: true`，字段都是可选的。不要仅凭样本值推断必填、隐藏或编辑默认值。字段也可以用 `{name, component: 组件名, ...覆盖项}` 引用组件。
+`fields` 是 `{name, type, label?, description?, required?, hidden?, readonly?, default?, list?, collapsible?, options?, fields?, localized?, preview?}` 的列表。除非 `required: true`，字段都是可选的。不要仅凭样本值推断必填、隐藏或编辑默认值。字段也可以用 `{name, component: 组件名, ...覆盖项}` 引用组件。
 
 字段 `description` 支持粗体、斜体、代码与绝对 HTTPS 链接的行内 Markdown。
 
@@ -81,7 +81,9 @@ GitHub 文件夹大到超时的集合可以设 `large: true`，启用分批读�
 
 `actions` 描述明确配置的 GitHub 工作流，包含 `name`、`label`、`workflow`，以及可选的 `icon`、`scope`、`ref`、`confirm`、`fields`、`cancelable`。这些是可执行操作，不要凭空生成。
 
-`settings` 控制编辑器行为，包括缓存与配置管理的可见性、提交设置。默认情况下，结构化保存会移除未配置的键；使用 `i18n.scheme: fields` 的对象已经会保留。要在其他已有对象里保留，设置 `settings.content.merge: true`，它对配置里的所有集合与文件生效。数组整体替换，顶层列表文件不合并。导入配置时保留明确给出的设置。协作者、托管版角色、账单与云端凭据在应用里管理，不是根 YAML 的属性。
+`settings` 控制编辑器行为，包括缓存与配置管理的可见性、提交设置与网站链接。默认情况下，结构化保存会移除未配置的键；使用 `i18n.scheme: fields` 的对象已经会保留。要在其他已有对象里保留，设置 `settings.content.merge: true`，它对配置里的所有集合与文件生效。数组整体替换，顶层列表文件不合并。导入配置时保留明确给出的设置。协作者、托管版角色、账单与云端凭据在应用里管理，不是根 YAML 的属性。
+
+`settings.site` 为已保存内容提供网站链接：`url` 是网站基址，也可以用 `branches` 给不同分支配置不同地址与 `environment`。内容条目用 `site.path` 指定页面路径，支持 `{filename}`、`{basename}`、`{locale}` 与 `{fields.slug}` 等占位符。托管版 Pro 的字段可用 `preview` 选择器共享预览位置，`site.template` 指定固定预览页，`site.menu: true` 在已保存页面显示返回编辑器的菜单。
 
 ## 校验
 

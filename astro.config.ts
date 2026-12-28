@@ -43,6 +43,7 @@ const nimbusConfig = defineNimbusConfig({
           { label: "字段", link: "/configuration/fields/" },
           { label: "媒体", link: "/configuration/media/" },
           { label: "本地化", link: "/configuration/localization/" },
+          { label: "设置", link: "/configuration/settings/" },
         ],
       },
       {

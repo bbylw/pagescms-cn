@@ -94,6 +94,7 @@ content:
 | `label`        | 全部           | 侧边栏显示的名称，默认用 `name`。                                                           |
 | `icon`         | 集合、文件     | 侧边栏使用的 Hugeicons 名称，比如 `News01`。                                                |
 | `path`         | 集合、文件     | **必填。** 文件夹（集合）或文件路径（文件），相对代码库根目录，首尾不带 `/`。               |
+| `site`         | 集合、文件     | 为已保存的条目生成网站页面链接，见[设置](/configuration/settings/)。                         |
 | `fields`       | 集合、文件     | 要编辑的[字段](/configuration/fields/)。                                                    |
 | `format`       | 集合、文件     | 文件如何解析，默认按扩展名推断。                                                            |
 | `delimiters`   | 集合、文件     | 自定义 front matter 分隔符，比如 `+++` 或 `["<!--", "-->"]`。                               |
@@ -132,6 +133,10 @@ content:
 | `delete` | `true`   | `true`                       |
 
 操作对所有人生效，包括经理。它限制的是界面提供的能力，不是访问权限。
+
+## 站点链接
+
+给集合或文件设置 `site.path`，再在[设置](/configuration/settings/)里提供 `settings.site.url`，编辑器就会为已保存的条目显示 **Open page**。链接使用已保存的值，草稿里的修改不会提前改变目标地址；路径占位符、分支地址与部署状态见设置页。
 
 ## 侧边栏图标
 

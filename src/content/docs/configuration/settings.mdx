@@ -1,0 +1,139 @@
+---
+title: 设置
+description: 控制内容保存、提交信息、网站链接、缓存与配置编辑。
+---
+
+`settings` 保存代码库级选项，全部可选。
+
+```yaml
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    allowCustomMessage: true
+    templates:
+      update: 'content: update {path}'
+  cache: true
+```
+
+| 键                          | 默认值   | 说明                                                       |
+| --------------------------- | -------- | ---------------------------------------------------------- |
+| `content.merge`             | `false`  | 保留字段没有描述的键，见[内容合并](#内容合并)。             |
+| `commit.templates`          | 见下文   | 提交信息模板。                                             |
+| `commit.identity`           | `app`    | 提交记录里显示谁。                                         |
+| `commit.allowCustomMessage` | `false`  | 允许编辑者在保存时自己写提交信息。                         |
+| `site`                      | 未设置   | 已保存内容的网站地址与分支部署，见[网站链接](#网站链接)。   |
+| `cache`                     | `false`  | 在经理侧边栏显示 **Cache** 页面，用来查看或清理缓存。      |
+| `config`                    | `true`   | 设为 `false` 隐藏 **Configuration** 编辑器，仍可在 Git 里编辑 `.pages.yml`。 |
+
+## 内容合并
+
+默认情况下，保存结构化文件会移除表单没有描述的键。使用[字段式本地化](/configuration/localization/)（`i18n.scheme: fields`）的文件已经会保留未配置的对象键，即使没有开启合并。
+
+要给其他已有对象留下未配置的键，开启 `settings.content.merge`。它作用于 `.pages.yml` 里的所有集合与文件：
+
+```yaml
+settings:
+  content:
+    merge: true
+```
+
+合并会保留已有对象里未配置的键。清空一个已配置字段仍然会删除它的值。数组整体替换，所以每个条目里需要的键都要写全。顶层是列表的文件不适用合并。
+
+## 提交信息
+
+默认模板：
+
+| 操作     | 模板                                            |
+| -------- | ----------------------------------------------- |
+| `create` | `Create {path} (via Pages CMS)`                 |
+| `update` | `Update {path} (via Pages CMS)`                 |
+| `delete` | `Delete {path} (via Pages CMS)`                 |
+| `rename` | `Rename {oldPath} to {newPath} (via Pages CMS)` |
+
+可用占位符：
+
+| 占位符                                                      | 值                                       |
+| ----------------------------------------------------------- | ---------------------------------------- |
+| `{action}`                                                  | `create`、`update`、`delete` 或 `rename` |
+| `{path}`、`{filename}`                                      | 文件路径，或只取文件名                   |
+| `{oldPath}`、`{newPath}`、`{oldFilename}`、`{newFilename}`   | 重命名前后的路径与文件名                 |
+| `{name}`                                                    | 内容或媒体的 `name`                      |
+| `{owner}`、`{repo}`、`{branch}`                              | 代码库与分支                             |
+| `{userName}`、`{userEmail}`                                 | 已知时填写编辑者                         |
+
+`commit` 也可以设在[集合或文件](/configuration/content/)以及[媒体库](/configuration/media/)上，用来覆盖作者和提交信息模板。只有集合与文件可以覆盖 `allowCustomMessage`：
+
+```yaml
+media:
+  - name: images
+    input: public/images
+    output: /images
+    commit:
+      templates:
+        create: 'media: add {filename}'
+```
+
+## 提交身份
+
+`commit.identity` 决定提交记录里出现谁：
+
+- `app`（默认）：经理的提交显示其 GitHub 账号；协作者的提交显示 GitHub App。
+- `user`：每次提交都显示编辑者的姓名与邮箱。
+
+希望协作成员的名字出现在 Git 历史里时，用 `user`。
+
+## 网站链接
+
+设置 `settings.site.url` 为网站根地址，再给集合或文件加上 `site.path`，已保存的条目就会在编辑器里出现 **Open page** 链接。
+
+```yaml
+settings:
+  site:
+    url: https://example.com
+
+content:
+  - name: about
+    type: file
+    path: content/about.md
+    site:
+      path: /about/
+    fields:
+      - name: title
+        type: string
+  - name: posts
+    type: collection
+    path: content/posts
+    site:
+      path: /blog/{fields.slug}/
+    fields:
+      - name: slug
+        type: string
+```
+
+链接使用已保存的值。正在编辑的草稿改了 slug，保存前链接不会改变。
+
+每个分支可以使用不同网站地址，把单个 `url` 换成按分支组织的映射：
+
+```yaml
+settings:
+  site:
+    branches:
+      main:
+        url: https://example.com
+        environment: production
+      '*':
+        url: https://{branch-slug}.example.com
+        environment: preview
+```
+
+完全匹配的分支名优先，可选的 `*` 处理其他分支。`{branch-slug}` 会把分支名转成小写，把每段非 ASCII 字母与数字的字符替换为连字符，再去掉首尾连字符。比如 `Feature/New_Post` 会变成 `feature-new-post`。使用兜底规则前先确认托管平台的命名规则。
+
+网站地址使用 HTTPS；本地开发可以用 localhost 的 HTTP。基址里的目录会保留：`https://example.com/docs` 配 `/about/` 会得到 `https://example.com/docs/about/`。
+
+页面路径以 `/` 开头，可以插入 `{filename}`（含扩展名）、`{basename}`（不含扩展名）、`{locale}` 和 `{fields.slug}` 等已保存字段。每个值代表一个 URL 片段。源码编辑器打开的文件没有解析后的字段，所以使用固定路径或 `/blog/{basename}/` 这类文件名占位符；包含 `{fields.slug}` 的路径会隐藏链接。缺少值或分支地址时，链接也会隐藏。保存后站点可能仍需要重新构建。
+
+托管版 Pro 还可以给站点设置 `site.template`，用固定预览页展示编辑中的内容，比如 `/blog/example/`。在需要实时预览的字段上设置 `preview`，例如标题字段用 `preview: h1`；站点设置 `site.menu: true` 后，打开已保存页面时可以看到返回编辑器的菜单。实时预览与菜单都需要站点加载预览脚本。
+
+在 `url` 旁边可以选填 `environment`，用来在托管版 Pro 里跟踪一次部署。单个网站使用 `settings.site.environment`，值填 GitHub Deployments 报告的环境名。环境名忽略大小写，分支名区分大小写。省略它时只生成链接，不显示部署状态；链接本身不需要脚本或部署集成。
