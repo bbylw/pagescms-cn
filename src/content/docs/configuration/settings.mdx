@@ -134,6 +134,6 @@ settings:
 
 页面路径以 `/` 开头，可以插入 `{filename}`（含扩展名）、`{basename}`（不含扩展名）、`{locale}` 和 `{fields.slug}` 等已保存字段。每个值代表一个 URL 片段。源码编辑器打开的文件没有解析后的字段，所以使用固定路径或 `/blog/{basename}/` 这类文件名占位符；包含 `{fields.slug}` 的路径会隐藏链接。缺少值或分支地址时，链接也会隐藏。保存后站点可能仍需要重新构建。
 
-托管版 Pro 还可以给站点设置 `site.template`，用固定预览页展示编辑中的内容，比如 `/blog/example/`。在需要实时预览的字段上设置 `preview`，例如标题字段用 `preview: h1`；站点设置 `site.menu: true` 后，打开已保存页面时可以看到返回编辑器的菜单。实时预览与菜单都需要站点加载预览脚本。
+在托管版 Pages CMS 上，从 **Admin → Website** 安装脚本后，即可同时启用管理菜单与实时预览。所有设置了 `site.path` 的文件与集合默认都会出现在管理菜单中（Free 与 Pro）：在已发布页面的 URL 后加上 `#admin`，选择 **Edit this page** 即可打开对应条目。设 `site.menu: false` 可将其从菜单排除，同时保留编辑器里的已保存页面链接。托管版 Pro 还可以给站点设置 `site.template`，用固定预览页展示编辑中的内容（比如 `/blog/example/`），并在需要实时预览的字段上设置 `preview` 选择器（例如标题字段用 `preview: h1`）。
 
-在 `url` 旁边可以选填 `environment`，用来在托管版 Pro 里跟踪一次部署。单个网站使用 `settings.site.environment`，值填 GitHub Deployments 报告的环境名。环境名忽略大小写，分支名区分大小写。省略它时只生成链接，不显示部署状态；链接本身不需要脚本或部署集成。
+在 `url` 旁边可以选填 `environment`，用来在托管版 Pro 里跟踪部署状态。单个网站使用 `settings.site.environment`，值填 GitHub Deployments 报告的环境名。环境名忽略大小写，分支名区分大小写。省略它时只生成链接，不显示部署状态；链接本身不需要脚本或部署集成。

@@ -83,7 +83,7 @@ GitHub 文件夹大到超时的集合可以设 `large: true`，启用分批读�
 
 `settings` 控制编辑器行为，包括缓存与配置管理的可见性、提交设置与网站链接。默认情况下，结构化保存会移除未配置的键；使用 `i18n.scheme: fields` 的对象已经会保留。要在其他已有对象里保留，设置 `settings.content.merge: true`，它对配置里的所有集合与文件生效。数组整体替换，顶层列表文件不合并。导入配置时保留明确给出的设置。协作者、托管版角色、账单与云端凭据在应用里管理，不是根 YAML 的属性。
 
-`settings.site` 为已保存内容提供网站链接：`url` 是网站基址，也可以用 `branches` 给不同分支配置不同地址与 `environment`。内容条目用 `site.path` 指定页面路径，支持 `{filename}`、`{basename}`、`{locale}` 与 `{fields.slug}` 等占位符。托管版 Pro 的字段可用 `preview` 选择器共享预览位置，`site.template` 指定固定预览页，`site.menu: true` 在已保存页面显示返回编辑器的菜单。
+`settings.site` 为已保存内容提供网站链接：`url` 是网站基址，也可以用 `branches` 给不同分支配置不同地址与 `environment`。内容条目用 `site.path` 指定页面路径，支持 `{filename}`、`{basename}`、`{locale}` 与 `{fields.slug}` 等占位符。托管版安装 **Admin → Website** 脚本后，带 `site.path` 的集合与文件默认会出现在管理菜单里（Free 与 Pro），设 `site.menu: false` 可排除并保留链接。托管版 Pro 的字段可用 `preview` 选择器共享预览位置，`site.template` 指定固定预览页。
 
 ## 校验
 
