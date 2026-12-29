@@ -138,6 +138,11 @@ content:
 
 给集合或文件设置 `site.path`，再在[设置](/configuration/settings/)里提供 `settings.site.url`，编辑器就会为已保存的条目显示 **Open page**。链接使用已保存的值，草稿里的修改不会提前改变目标地址；路径占位符、分支地址与部署状态见设置页。
 
+在托管版 Pages CMS 上，从 **Admin → Website** 复制脚本并加入站点公共布局后，下面两项功能共用同一份脚本：
+
+- **管理菜单（Free 与 Pro）**：所有设置了 `site.path` 的集合与文件默认都会加入菜单；在已发布页面 URL 后加上 `#admin`，选择 **Edit this page** 即可打开对应条目。设置 `site.menu: false` 可将其从菜单排除，同时保留编辑器里的 **Open page** 链接。
+- **实时预览（Pro）**：在需要预览的字段上添加 CSS 选择器（例如 `preview: h1`），并用 `site.template` 指定一个与新条目布局一致的已发布页面。
+
 ## 侧边栏图标
 
 `icon` 接受 [Hugeicons 免费集](https://hugeicons.com/)里的 PascalCase 名称，比如 `News01` 或 `News01Icon`。未知名称会回退到默认图标。媒体库同样接受 `icon`。
